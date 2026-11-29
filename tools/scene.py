@@ -23,6 +23,11 @@ def load():
     return r
 
 
+def font(size):
+    """шрифт проекта (Balsamiq Bold) нужного кегля"""
+    return art.font(size)
+
+
 F_COL = (38, 104, 54)
 D_COL = (168, 102, 26)
 SIDE_RU = {"FOREST": "ЛЕС", "DESERT": "ПУСТЫНЯ"}
@@ -77,10 +82,10 @@ def name_above(canvas, name, cx, sprite_top, maxw, base=13):
     return im
 
 
-def sprite(f, side, h, walk=0.0):
+def sprite(f, side, h, walk=0.0, hurt=False):
     """спрайт, обрезанный по видимой части и приведённый к высоте h"""
     sd = "forest" if side == "FOREST" else "desert"
-    sp = art.draw_soldier(sd, h, f["armed"], walk=walk, look=f["look"])
+    sp = art.draw_soldier(sd, h, f["armed"], walk=walk, hurt=hurt, look=f["look"])
     bb = sp.getbbox()
     if bb:
         sp = sp.crop(bb)
@@ -91,7 +96,7 @@ def sprite(f, side, h, walk=0.0):
 
 
 def shelf(canvas, people, side, x0, y0, cols, row_h, cell_w, sprite_h,
-          show_names=True, anim=0.0, spread=0.88):
+          show_names=True, anim=0.0, spread=0.88, hurt=False):
     """полка бойцов; возвращает занятую высоту.
     spread — доля row_h, которую занимает фигура (остальное — ник и воздух)."""
     for i, f in enumerate(people):
@@ -99,7 +104,7 @@ def shelf(canvas, people, side, x0, y0, cols, row_h, cell_w, sprite_h,
         cx = x0 + c * cell_w + cell_w // 2
         top = y0 + r * row_h
         walk = anim * (0.7 if side == "FOREST" else -0.7)
-        sp = sprite(f, side, sprite_h, walk)
+        sp = sprite(f, side, sprite_h, walk, hurt=hurt)
         px = int(cx - sp.width / 2)
         py = int(top + sprite_h - sp.height)
         canvas.alpha_composite(sp, (px, py))
