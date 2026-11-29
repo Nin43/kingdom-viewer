@@ -41,7 +41,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Установить FFmpeg при необходимости
+        shell: bash
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg
+          fi
       - name: Проверить браузер и FFmpeg
+        shell: bash
         run: |
           command -v google-chrome || command -v chromium || command -v chromium-browser
           FFMPEG_BIN="$(command -v ffmpeg)"
