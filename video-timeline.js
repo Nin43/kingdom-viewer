@@ -23,9 +23,13 @@
     var title = '', subtitle;
     if (t < 8) { title = 'НАШ МИР'; subtitle = 'Мир родился благодаря 1000 подписчикам.'; }
     else if (t < 17) { title = count >= 1010 ? 'ПЕРВАЯ ВЕХА' : 'ПЕРВЫЙ ШАГ'; subtitle = count >= 1010 ? 'На отметке 1010 на острове появился костёр.' : 'На отметке 1010 на острове появится костёр.'; }
-    else if (t < 28) { subtitle = 'Нин и Владыка встречают вас в Королевстве.'; }
-    else if (t < 39) { title = 'МИР РАСТЁТ'; subtitle = 'Новые подписчики открывают новые вехи.'; }
-    else if (t < 49) { subtitle = 'В «Мой мир» можно построить свой остров на этом устройстве.'; }
+    else if (t < 22) { subtitle = 'Нин и Владыка встречают вас в Королевстве. Дома появятся по списку владельца.'; }
+    else if (t < 26) { title = '1100'; subtitle = 'На этой вехе появится щит.'; }
+    else if (t < 31) { title = '1050'; subtitle = 'На следующей вехе вдоль дорог загорятся фонари.'; }
+    else if (t < 36) { title = '1250'; subtitle = 'Появятся река и мост.'; }
+    else if (t < 41) { title = '1500'; subtitle = 'Остров окружат стена и ворота.'; }
+    else if (t < 45) { title = '2000'; subtitle = 'Появится второй остров.'; }
+    else if (t < 49) { title = '2000'; subtitle = 'Владыка мечтает о троне на новом острове.'; }
     else { title = 'ПРОДОЛЖЕНИЕ ВМЕСТЕ'; subtitle = 'Подписывайся на @ooo_NiN и расскажи, каким ты видишь наш мир.'; }
     return { theta: lerp(a.theta, b.theta), phi: lerp(a.phi, b.phi), radius: lerp(a.radius, b.radius),
       target: a.target.map(function (v, j) { return lerp(v, b.target[j]); }), title: title, subtitle: subtitle };
