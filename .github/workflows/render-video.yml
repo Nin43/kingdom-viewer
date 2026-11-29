@@ -44,7 +44,10 @@ jobs:
       - name: Проверить браузер и FFmpeg
         run: |
           command -v google-chrome || command -v chromium || command -v chromium-browser
-          ffmpeg -version | head -n 1
+          FFMPEG_BIN="$(command -v ffmpeg)"
+          echo "FFMPEG_PATH=$FFMPEG_BIN" >> "$GITHUB_ENV"
+          "$FFMPEG_BIN" -version | head -n 1
+          echo "::notice::FFmpeg: $FFMPEG_BIN"
       - name: Снять и собрать видео
         run: npm run render:video
       - name: Скачать MP4 из результатов запуска
