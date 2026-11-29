@@ -11,3 +11,4 @@ tests/
 .github/
 package.json
 package-lock.json
+voice_archive/
