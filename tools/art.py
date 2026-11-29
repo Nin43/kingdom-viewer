@@ -741,14 +741,14 @@ def text_img(txt, size, fill=TXT, stroke=6, stroke_fill=WHITE, shadow=None):
 def draw_text_center(canvas, txt, y, size=56, fill=TXT, stroke=7,
                      stroke_fill=WHITE, shadow=None, x=W // 2):
     im = text_img(txt, size, fill, stroke, stroke_fill, shadow)
-    canvas.alpha_composite(im, (int(x - im.width / 2 / SS), int(y - im.height / 2 / SS)))
+    canvas.alpha_composite(im, (int(x - im.width / 2), int(y - im.height / 2)))
     return im
 
 
 def draw_text(canvas, txt, x, y, size=40, fill=TXT, stroke=5, stroke_fill=WHITE,
               anchor="lt"):
     im = text_img(txt, size, fill, stroke, stroke_fill)
-    w, h = im.width / SS, im.height / SS
+    w, h = im.width, im.height
     px, py = x, y
     if anchor[0] == "c":
         px -= w / 2
@@ -782,5 +782,5 @@ def name_tag(canvas, name, cx, y_bottom, size=30):
     """ник подписчика над головой — обязательный элемент"""
     label = name if name.startswith("@") else "@" + name
     im = text_img(label, size, fill=WHITE, stroke=6, stroke_fill=(48, 34, 26))
-    canvas.alpha_composite(im, (int(cx - im.width / 2 / SS), int(y_bottom - im.height / SS)))
-    return im.height / SS
+    canvas.alpha_composite(im, (int(cx - im.width / 2), int(y_bottom - im.height)))
+    return im.height
