@@ -1,0 +1,13 @@
+# Личная историческая память не должна попадать на сайт.
+ПАМЯТЬ_ОБЩАЯ.md
+PERENOS_НОВЫЙ_ЧАТ.md
+node_modules/
+.venv/
+.cache/
+dropbox/
+output/
+scripts/
+tests/
+.github/
+package.json
+package-lock.json

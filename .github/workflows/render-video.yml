@@ -1,0 +1,56 @@
+name: Видео — НАШ МИР
+
+on:
+  workflow_dispatch:
+    inputs:
+      duration:
+        description: 'Длительность в секундах: от 1 до 57'
+        required: true
+        default: '57'
+  push:
+    branches:
+      - arena/2821f474-kingdom-viewer
+    paths:
+      - '.github/workflows/render-video.yml'
+      - 'scripts/render-video.js'
+      - 'video-*.js'
+      - 'world*.js'
+      - 'index.html'
+      - 'assets/**'
+      - 'vendor/**'
+      - 'package*.json'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      VIDEO_SECONDS: ${{ inputs.duration || '57' }}
+      VIDEO_WIDTH: '720'
+      VIDEO_HEIGHT: '1280'
+      VIDEO_FPS: '24'
+      VIDEO_OUTPUT: output/nash-mir.mp4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Проверить браузер и FFmpeg
+        run: |
+          command -v google-chrome || command -v chromium || command -v chromium-browser
+          ffmpeg -version | head -n 1
+      - name: Снять и собрать видео
+        run: npm run render:video
+      - name: Скачать MP4 из результатов запуска
+        uses: actions/upload-artifact@v4
+        with:
+          name: nash-mir-video
+          path: output/nash-mir.mp4
+          if-no-files-found: error
+          retention-days: 7

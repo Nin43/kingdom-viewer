@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Королевство НИН — НАШ МИР · мир родился из подписчиков</title>
+<meta name="description" content="Плавающий остров КОРОЛЕВСТВА НИН родился благодаря подписке 1000 человек. Чтобы мир рос дальше — нужны новые подписчики. Дома появятся, когда подписчики попросят в комментариях.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏝️</text></svg>">
+<style>
+:root{
+  --ink:#263c4d; --panel:rgba(255,255,255,.92); --accent:#e65b89; --teal:#23c7dc; --gold:#ffd659;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sans-serif;background:#aee7fa}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none}
+.badge{position:absolute;top:14px;left:14px;background:var(--panel);border:2.5px solid var(--ink);border-radius:18px;
+  padding:8px 16px;box-shadow:0 4px 0 rgba(38,60,77,.25);color:var(--ink);font-weight:900;font-size:15px;letter-spacing:.5px;z-index:10}
+.badge b{color:var(--accent)}
+.counter{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:18px;
+  padding:9px 18px;font-weight:800;font-size:15px;z-index:10;white-space:nowrap;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.counter .vis{display:inline-block;background:var(--gold);color:#4a3a00;font-size:10px;font-weight:900;border-radius:8px;
+  padding:2px 6px;margin-left:8px;vertical-align:2px;letter-spacing:.6px}
+.topright{position:absolute;top:14px;right:14px;display:flex;gap:8px;z-index:10}
+.iconbtn{background:var(--panel);border:2.5px solid var(--ink);border-radius:14px;width:46px;height:46px;font-size:20px;
+  cursor:pointer;box-shadow:0 4px 0 rgba(38,60,77,.25);display:flex;align-items:center;justify-content:center}
+.iconbtn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(38,60,77,.25)}
+#story{position:absolute;left:14px;bottom:96px;z-index:10;width:min(330px,52vw);max-height:38vh;overflow:auto;background:var(--panel);
+  border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 4px 0 rgba(38,60,77,.25)}
+#story .s1{font-weight:900;color:var(--ink);font-size:16px;line-height:1.3}
+#story .s1 b{color:var(--accent)}
+#story .s2{font-size:12.5px;color:#3a5568;margin-top:6px;line-height:1.5}
+#story .s3{font-size:12.5px;color:#0a6f80;font-weight:800;margin-top:8px;line-height:1.45;border-top:1.5px dashed rgba(38,60,77,.25);padding-top:8px}
+#story{padding-right:40px}
+#storyClose{position:absolute;top:7px;right:8px;width:29px;height:29px;border:0;border-radius:9px;
+  background:rgba(38,60,77,.13);color:var(--ink);font-size:17px;font-weight:900;cursor:pointer;line-height:1}
+#storyClose:hover{background:rgba(38,60,77,.25)}
+#storyClose:active{transform:scale(.92)}
+#storyShow{display:none;position:absolute;left:14px;bottom:96px;z-index:10;background:var(--panel);
+  border:2.5px solid var(--ink);border-radius:14px;padding:10px 16px;font-weight:900;color:var(--ink);
+  font-size:13px;cursor:pointer;box-shadow:0 4px 0 rgba(38,60,77,.25);font-family:inherit}
+#storyShow:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(38,60,77,.25)}
+#hint{position:absolute;right:14px;bottom:96px;z-index:10;background:rgba(38,60,77,.75);color:#fff;font-size:12px;
+  padding:8px 12px;border-radius:12px;max-width:210px;line-height:1.45}
+#cta{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:10;background:rgba(16,24,37,.88);
+  border-radius:18px;padding:10px 14px;display:flex;gap:12px;align-items:center;max-width:min(94vw,560px);
+  box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#cta .t1{color:#fff;font-weight:800;font-size:13.5px;line-height:1.35}
+#cta .t2{color:#9be7f5;font-size:12px;margin-top:2px}
+#copyBtn{background:var(--accent);color:#fff;border:0;border-radius:12px;font-weight:900;font-size:13px;
+  padding:12px 16px;cursor:pointer;white-space:nowrap}
+#copyBtn:active{transform:scale(.96)}
+#toast{position:absolute;left:50%;top:76px;transform:translateX(-50%) translateY(-8px);z-index:11;background:#fff;
+  border:2.5px solid var(--ink);border-radius:14px;padding:10px 18px;font-weight:900;color:var(--ink);
+  opacity:0;pointer-events:none;transition:all .35s;box-shadow:0 6px 18px rgba(0,0,0,.25);white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#panel{position:absolute;top:70px;right:14px;z-index:12;display:none;background:#fff;border:2.5px solid var(--ink);
+  border-radius:16px;padding:14px;width:260px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:13px;color:var(--ink)}
+#panel h4{margin:0 0 8px}
+#panel input[type=range]{width:100%}
+#panel .stage{display:flex;justify-content:space-between;gap:6px;padding:2px 0}
+#panel .stage em{font-style:normal;opacity:.55}
+#panel .stage.done{font-weight:800}
+#panel .note{font-size:11px;opacity:.7;margin-top:8px;line-height:1.4}
+#vignette{position:fixed;inset:0;z-index:5;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 42%,transparent 50%,rgba(23,45,66,.34) 100%)}
+#buildbar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:10;display:none;
+  flex-wrap:wrap;justify-content:center;gap:6px;background:rgba(16,24,37,.9);border-radius:16px;
+  padding:8px 10px;max-width:min(94vw,560px);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#buildbar .buildnote{width:100%;text-align:center;color:#ffd659;font-size:10.5px;font-weight:700;margin:0 0 2px}
+.toolbtn{background:#fff;border:2px solid var(--ink);border-radius:11px;font-size:15px;padding:8px 10px;
+  cursor:pointer;font-weight:800;color:var(--ink)}
+.toolbtn.active{background:var(--gold);border-color:#b8860b}
+.toolbtn:active{transform:scale(.94)}
+#gate{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(8,14,24,.72);padding:16px}
+#gateCard{background:#fff;border:3px solid var(--ink);border-radius:20px;max-width:min(92vw,390px);width:100%;
+  padding:18px 18px 16px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+#gateCard h3{margin:0 0 8px;font-size:18px;color:var(--ink)}
+#gateCard p{margin:6px 0;font-size:13px;color:#3a5568;line-height:1.5}
+#gateCard .hon{font-size:11.5px;color:#a33b3b;background:#fff3e0;border:1.5px solid #f2b25c;border-radius:10px;padding:6px 9px;margin-top:8px;line-height:1.45}
+#gateCard .row{display:flex;gap:8px;margin-top:12px}
+#gateOk{flex:1;background:var(--accent);color:#fff;border:0;border-radius:12px;font-weight:900;font-size:14px;padding:13px 10px;cursor:pointer}
+#gateCancel{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:12px;font-weight:800;font-size:13px;padding:13px 14px;cursor:pointer}
+@media (max-width:640px){
+  #buildbar{bottom:8px;gap:5px;padding:7px 8px}
+  .toolbtn{font-size:14px;padding:7px 9px}
+}
+#houseMenu{position:fixed;inset:0;z-index:55;display:none;align-items:flex-end;justify-content:center;background:rgba(8,14,24,.45)}
+#houseMenuCard{background:#fdfbf6;width:100%;max-width:540px;max-height:64vh;overflow:auto;
+  border:3px solid var(--ink);border-radius:20px 20px 0 0;padding:12px 12px 14px}
+@media (min-width:641px){#houseMenu{align-items:center}#houseMenuCard{border-radius:20px}}
+.hm-head{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:var(--ink);font-size:16px;padding:2px 4px 10px}
+.hm-head button{border:0;background:rgba(38,60,77,.13);color:var(--ink);width:30px;height:30px;border-radius:9px;font-size:16px;font-weight:900;cursor:pointer}
+.hm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (min-width:641px){.hm-grid{grid-template-columns:repeat(6,1fr)}}
+.hm-item{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:2px solid rgba(38,60,77,.3);border-radius:12px;padding:9px 4px 8px;cursor:pointer;font-size:23px;font-family:inherit}
+.hm-item small{font-size:9px;color:#3a5568;font-weight:700;text-align:center;line-height:1.25}
+.hm-item:hover{border-color:var(--ink);background:#fffbe8}
+.hm-item:active{transform:scale(.94)}
+.hm-note{text-align:center;font-size:10px;color:#7a6a55;margin-top:8px;font-weight:700}
+#paintMenu{position:fixed;inset:0;z-index:56;display:none;align-items:flex-end;justify-content:center;background:rgba(8,14,24,.45)}
+@media (min-width:641px){#paintMenu{align-items:center}}
+#paintMenuCard{background:#fdfbf6;width:100%;max-width:420px;border:3px solid var(--ink);border-radius:20px 20px 0 0;padding:12px 14px 14px}
+@media (min-width:641px){#paintMenuCard{border-radius:20px}}
+.paint-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.paint-swatch{aspect-ratio:1;border-radius:12px;border:2px solid rgba(0,0,0,.28);cursor:pointer;min-height:30px}
+.paint-swatch:active{transform:scale(.9)}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:50;
+  background:linear-gradient(#8fd4f0,#cdeffb);color:var(--ink);font-weight:900;font-size:18px;transition:opacity .5s}
+@media (max-width:640px){
+  #hint{display:none}
+  /* минимум на экране: остров слева, кнопки справа, счётчик второй строкой */
+  .badge{top:8px;left:8px;font-size:11px;padding:6px 8px;border-radius:12px}
+  .badge b{display:none}               /* «КОРОЛЕВСТВО» прячем, остаётся «🏝️ НИН» */
+  .topright{top:6px;right:8px;gap:5px}
+  .iconbtn{width:34px;height:34px;font-size:15px;border-radius:11px;box-shadow:0 3px 0 rgba(38,60,77,.25)}
+  .counter{top:50px;font-size:10.5px;padding:6px 10px;border-radius:12px}
+  /* история на телефоне скрыта по умолчанию (см. JS); при открытии — компактная карточка */
+  #story{left:8px;bottom:74px;width:min(330px,92vw);max-height:31vh;padding:10px 34px 10px 12px;border-radius:16px}
+  #story .s1{font-size:12.5px}
+  #story .s2{font-size:10.5px;line-height:1.4;margin-top:4px}
+  #story .s3{font-size:10.5px;line-height:1.4;margin-top:6px;padding-top:6px}
+  #storyShow{left:8px;bottom:74px;font-size:12px;padding:8px 12px}
+  /* CTA в одну строку на всю ширину */
+  #cta{left:8px;right:8px;transform:none;bottom:8px;max-width:none;gap:8px;padding:7px 9px;border-radius:14px}
+  #cta .t1{font-size:11.5px;line-height:1.25}
+  #cta .t2{display:none}
+  #copyBtn{padding:10px;font-size:11px;border-radius:11px}
+}
+/* Режим видео включается только с ?video=1 и скрывает все элементы управления. */
+body.video-mode > :not(#scene):not(#video-overlay):not(script){display:none!important}
+#video-overlay{position:fixed;inset:0;pointer-events:none;z-index:100;font-family:Arial,sans-serif;color:#fff;text-align:center}
+#video-overlay .video-brand{position:absolute;top:6%;left:0;right:0;font-size:4vw;letter-spacing:.16em;font-weight:900;text-shadow:0 3px 6px #182b3d}
+#video-overlay .video-counter{position:absolute;top:11%;left:50%;transform:translateX(-50%);border:3px solid #263c4d;border-radius:999px;background:#fff;color:#263c4d;padding:1.5vw 4vw;font-size:3.5vw;font-weight:900;white-space:nowrap;box-shadow:0 5px 0 #263c4d33}
+#video-overlay .video-counter b{color:#e65b89;margin-left:1vw}
+#video-overlay .video-title{position:absolute;top:26%;left:5%;right:5%;color:#ffda63;font-size:9vw;font-weight:900;line-height:1.05;text-shadow:0 3px #263c4d,2px 0 #263c4d,-2px 0 #263c4d,0 -2px #263c4d,0 5px 9px #182b3d88}
+#video-overlay .video-subtitle{position:absolute;bottom:10%;left:7%;right:7%;padding:2.8vw 3vw;background:rgba(24,34,48,.82);border-radius:3vw;font-size:4.8vw;font-weight:900;line-height:1.18;text-shadow:0 2px 2px #000}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="vignette"></div>
+<div id="loading">Остров взлетает…</div>
+
+<div class="badge">🏝️ <b>КОРОЛЕВСТВО</b> НИН</div>
+<div class="counter">Подписчиков: <span id="countVal">1026</span></div>
+<div class="topright">
+  <button class="iconbtn" id="zoomOutBtn" title="Отдалить" aria-label="Отдалить">➖</button>
+  <button class="iconbtn" id="zoomInBtn" title="Приблизить" aria-label="Приблизить">➕</button>
+  <button class="iconbtn" id="resetViewBtn" title="Общий вид (сверху)" aria-label="Общий вид">⤾</button>
+  <button class="iconbtn" id="modeBtn" title="Мой мир — строить (только для подписчиков)">🔨</button>
+  <button class="iconbtn" id="dayNightBtn" title="День / Ночь">🌙</button>
+  <button class="iconbtn" id="growthBtn" title="Панель роста мира (для владельца)" style="display:none">📈</button>
+</div>
+
+<div id="story">
+  <button id="storyClose" title="Скрыть историю" aria-label="Скрыть историю">×</button>
+  <div class="s1">✨ Мир <b>родился</b> благодаря подписке <b>1000</b> человек</div>
+  <div class="s2">Сначала был пустой остров. Тысяча подписчиков — и он проснулся: дороги, площадь, ели, костёр. Чтобы мир рос дальше, нужны новые подписчики — каждая следующая веха открывается, когда вас становится больше.</div>
+  <div class="s3">Вы давно с нами и хотите свой дом? Домов пока нет — они появятся, когда подписчики попросят. Пишите комментарии: «Хочу дом!» — и строить будем вместе.</div>
+</div>
+
+<div id="hint">Один палец — вращать · щипок — приблизить<br>Два пальца — двигать мир (правая кнопка на ПК)<br>Тяни вверх-вниз — снизу / с птичьего полёта<br>Двойной тап или ⤾ — общий вид</div>
+
+<button id="storyShow" title="Показать историю">📜 История мира</button>
+
+<div id="cta">
+  <div>
+    <div class="t1">Подпишись на @ooo_NiN — мир растёт вместе с вами.</div>
+    <div class="t2">Хочешь свой дом? Напиши комментарий — дома появятся по вашим просьбам</div>
+  </div>
+  <button id="copyBtn">Копировать @ooo_NiN</button>
+</div>
+
+<div id="buildbar" aria-label="Инструменты Мой мир">
+  <div class="buildnote">🔨 МОЙ МИР · сохраняется только на этом устройстве и НЕ меняет общее Королевство · только для подписчиков @ooo_NiN</div>
+  <button class="toolbtn active" data-tool="look" title="Осмотр мира">✋</button>
+  <button class="toolbtn" data-tool="house" id="houseToolBtn" title="Построить дом — выбрать вид">🏠</button>
+  <button class="toolbtn" data-tool="chop" title="Срубить дерево или дом (с подтверждением)">🪓</button>
+  <button class="toolbtn" data-tool="move" title="Перенести дом">📦</button>
+  <button class="toolbtn" data-tool="paint" title="Покрасить дом (любой цвет)">🎨</button>
+  <button class="toolbtn" id="rotateBtn" title="Повернуть выбранный дом">🔄</button>
+  <button class="toolbtn" id="clearBtn" title="Очистить мой мир">🗑️</button>
+</div>
+
+<div id="gate" role="dialog" aria-modal="true" aria-label="Только для подписчиков">
+  <div id="gateCard">
+    <h3>🔨 МОЙ МИР — только для подписчиков</h3>
+    <p>В общем Королевстве можно только смотреть. А здесь ты построишь <b>свой</b> остров: дома, переносить их, рубить ели, ломать надоевшее.</p>
+    <p>Всё, что ты построишь, <b>видно только тебе</b> и только на этом устройстве — общий мир это не меняет.</p>
+    <p>Строить могут только подписчики канала <b>@ooo_NiN</b>.</p>
+    <div class="hon">⚠️ Честно: Instagram не даёт сайтам проверять подписку автоматически, поэтому тут работает честное слово. Ставь галочку только если ты правда подписан — Королевство держится на вашей чести 💛</div>
+    <div class="row">
+      <button id="gateCancel">Отмена</button>
+      <button id="gateOk">✅ Я подписан — строить</button>
+    </div>
+  </div>
+</div>
+
+<div id="houseMenu" role="dialog" aria-modal="true" aria-label="Виды домов">
+  <div id="houseMenuCard">
+    <div class="hm-head"><span>🏠 Виды домов — выбери и тапни по острову</span><button id="houseMenuClose" aria-label="Закрыть">×</button></div>
+    <div class="hm-grid" id="houseMenuGrid"></div>
+    <div class="hm-note">24 вида · всё построится только в твоём «Мой мир»</div>
+  </div>
+</div>
+
+<div id="paintMenu" role="dialog" aria-modal="true" aria-label="Покраска дома">
+  <div id="paintMenuCard">
+    <div class="hm-head"><span>🎨 Покрасить дом — выбери цвет</span><button id="paintClose" aria-label="Закрыть">×</button></div>
+    <div class="paint-grid" id="paintGrid"></div>
+    <div class="hm-note">красить можно весь дом целиком · тапни 🎨 и тапни дом</div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<div id="panel">
+  <h4>📈 Панель роста мира</h4>
+  <div>Подписчики: <b id="panelCount">1026</b></div>
+  <input type="range" id="countSlider" min="1000" max="2100" step="10" value="1030">
+  <div id="stageList"></div>
+  <div class="note">Это панель владельца: зрителям показывается текущая стадия. Прогресс живёт в <b>world-config.js</b> — обнови <b>count</b> и залей новую версию, когда база подписчиков растёт. Счётчик обновляет владелец вручную по данным канала. Дома пока не строим в общем мире: они появятся, когда подписчики попросят в комментариях (а в «Мой мир» каждый подписчик уже строит свой).</div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="world-config.js"></script>
+<script src="video-timeline.js"></script>
+<script src="video-overlay.js"></script>
+<script src="world.js"></script>
+</body>
+</html>
