@@ -85,6 +85,118 @@ function box(w, h, d, color, x, y, z, parent) {
   (parent || scene).add(m); return m;
 }
 
+// Фактуры нужны деревьям ещё до построения острова.
+var TEX = {};
+function makeTex(draw, rx, ry) {
+  var c = document.createElement('canvas'); c.width = 128; c.height = 128;
+  var x = c.getContext('2d'); draw(x, 128);
+  var t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(rx || 2, ry || 2);
+  t.encoding = THREE.sRGBEncoding;
+  return t;
+}
+function buildTextures() {
+  // кирпич
+  TEX.brick = makeTex(function (x) {
+    x.fillStyle = '#8f4636'; x.fillRect(0, 0, 128, 128);
+    var bh = 16, bw = 42;
+    for (var r = 0; r < 8; r++) {
+      var off = (r % 2) * (bw / 2);
+      for (var col = -1; col < 4; col++) {
+        var h1 = 8 + ((r * 7 + col * 13 + 40) % 14);
+        x.fillStyle = 'hsl(' + h1 + ',46%,' + (36 + ((r * 11 + col * 5 + 200) % 12)) + '%)';
+        x.fillRect(col * bw + off + 1, r * bh + 1, bw - 2, bh - 2);
+      }
+    }
+    x.strokeStyle = 'rgba(235,224,210,0.85)'; x.lineWidth = 2;
+    for (var y = 0; y <= 128; y += 16) { x.beginPath(); x.moveTo(0, y); x.lineTo(128, y); x.stroke(); }
+    for (var r2 = 0; r2 < 8; r2++) {
+      var o2 = (r2 % 2) * (bw / 2);
+      for (var cx = o2; cx < 128 + bw; cx += bw) { x.beginPath(); x.moveTo(cx, r2 * 16); x.lineTo(cx, r2 * 16 + 16); x.stroke(); }
+    }
+  });
+  // бревно (сруб)
+  TEX.wood = makeTex(function (x) {
+    x.fillStyle = '#6e4626'; x.fillRect(0, 0, 128, 128);
+    for (var r = 0; r < 8; r++) {
+      x.fillStyle = 'hsl(27,42%,' + (30 + ((r * 17) % 14)) + '%)';
+      x.fillRect(0, r * 16 + 1, 128, 14);
+      x.fillStyle = 'rgba(0,0,0,0.35)'; x.fillRect(0, r * 16, 128, 2);
+      // торцы брёвен
+      x.beginPath(); x.arc(6, r * 16 + 9, 5, 0, 6.29); x.fillStyle = 'rgba(60,36,16,0.6)'; x.fill();
+    }
+  }, 2, 1.4);
+  // светлая доска
+  TEX.plank = makeTex(function (x) {
+    x.fillStyle = '#a9825a'; x.fillRect(0, 0, 128, 128);
+    for (var r = 0; r < 8; r++) {
+      x.fillStyle = 'hsl(31,32%,' + (52 + ((r * 13) % 12)) + '%)';
+      x.fillRect(0, r * 16 + 1, 128, 14);
+      x.fillStyle = 'rgba(60,40,20,0.4)'; x.fillRect(0, r * 16, 128, 2);
+    }
+  });
+  // тёмное дерево (японский дом)
+  TEX.woodDark = makeTex(function (x) {
+    x.fillStyle = '#33261e'; x.fillRect(0, 0, 128, 128);
+    for (var r = 0; r < 8; r++) {
+      x.fillStyle = 'hsl(20,25%,' + (18 + ((r * 11) % 9)) + '%)';
+      x.fillRect(0, r * 16 + 1, 128, 14);
+      x.fillStyle = 'rgba(0,0,0,0.5)'; x.fillRect(0, r * 16, 128, 2);
+    }
+  });
+  // штукатурка с крапом
+  TEX.plaster = makeTex(function (x) {
+    x.fillStyle = '#f0e7d8'; x.fillRect(0, 0, 128, 128);
+    for (var i = 0; i < 420; i++) {
+      x.fillStyle = 'rgba(80,70,60,' + (0.04 + Math.random() * 0.06) + ')';
+      x.fillRect(Math.random() * 128, Math.random() * 128, 2, 2);
+    }
+  });
+  // камень (башни, фундамент)
+  TEX.stone = makeTex(function (x) {
+    x.fillStyle = '#5d5a52'; x.fillRect(0, 0, 128, 128);
+    for (var r = 0; r < 6; r++) {
+      var off = (r % 2) * 22;
+      for (var col = -1; col < 4; col++) {
+        x.fillStyle = 'hsl(45,6%,' + (38 + ((r * 9 + col * 14 + 300) % 16)) + '%)';
+        x.fillRect(col * 44 + off + 1, r * 21 + 1, 42, 19);
+      }
+    }
+  });
+  // черепица
+  TEX.roof = makeTex(function (x) {
+    x.fillStyle = '#6d3b2b'; x.fillRect(0, 0, 128, 128);
+    for (var r = 0; r < 8; r++) {
+      x.fillStyle = 'hsl(14,32%,' + (30 + ((r * 7) % 10)) + '%)';
+      x.beginPath();
+      x.arc(0, r * 16 + 16, 21, Math.PI, 0); x.fill();
+      x.beginPath(); x.arc(32, r * 16 + 16, 21, Math.PI, 0); x.fill();
+      x.beginPath(); x.arc(64, r * 16 + 16, 21, Math.PI, 0); x.fill();
+      x.beginPath(); x.arc(96, r * 16 + 16, 21, Math.PI, 0); x.fill();
+      x.beginPath(); x.arc(128, r * 16 + 16, 21, Math.PI, 0); x.fill();
+    }
+  }, 3, 2);
+  // полосы маяка
+  TEX.stripes = makeTex(function (x) {
+    for (var r = 0; r < 8; r++) { x.fillStyle = r % 2 ? '#c94f42' : '#f2ede2'; x.fillRect(0, r * 16, 128, 16); }
+  }, 1, 2);
+  // кора
+  TEX.bark = makeTex(function (x) {
+    x.fillStyle = '#6b4a2c'; x.fillRect(0, 0, 128, 128);
+    for (var i = 0; i < 46; i++) {
+      var x0 = Math.random() * 128, w = 2 + Math.random() * 5;
+      x.fillStyle = 'hsl(24,32%,' + (18 + Math.random() * 22) + '%)';
+      x.fillRect(x0, 0, w, 128);
+    }
+    for (var j = 0; j < 130; j++) {
+      x.fillStyle = 'rgba(0,0,0,' + (0.08 + Math.random() * 0.14) + ')';
+      x.fillRect(Math.random() * 128, Math.random() * 128, 3 + Math.random() * 6, 2);
+    }
+  }, 1.2, 2);
+}
+buildTextures();
+
 // ---------- плавающий остров ----------
 var island = new THREE.Group(); scene.add(island);
 var cliff = new THREE.Mesh(new THREE.CylinderGeometry(15, 10.5, 5.2, 9, 1), mat(MEM.cliff));
@@ -213,10 +325,10 @@ var birds = [];
 
 // ели
 var baseTreeGroups = [];
+var swayTrees = [];
 var treeIdCounter = 0;
 var treeSpots = [[-6,-4,1.15],[-4.8,-4.8,.8],[-6.4,3.1,1],[-5.2,5.1,.85],[6,-4.1,1],[6.4,-2.2,.7],[6,4.8,1],[4.6,5.1,.65],[-3,-4.8,.65],[3.9,-4.7,.75]];
 treeSpots.forEach(function (t) { tree(t[0], t[1], t[2]); });
-var swayTrees = [];
 function tree(x, z, s) {
   var g = new THREE.Group(); g.position.set(x, 0.25, z); g.scale.setScalar(s || 1);
   g.userData.baseTree = true; g.userData.treeId = treeIdCounter++;
@@ -642,116 +754,7 @@ if (window.matchMedia && window.matchMedia('(max-width:640px)').matches) {
 }
 
 // ================= МОЙ МИР: фактуры и 24 вида домов =================
-var TEX = {};
-function makeTex(draw, rx, ry) {
-  var c = document.createElement('canvas'); c.width = 128; c.height = 128;
-  var x = c.getContext('2d'); draw(x, 128);
-  var t = new THREE.CanvasTexture(c);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(rx || 2, ry || 2);
-  t.encoding = THREE.sRGBEncoding;
-  return t;
-}
-function buildTextures() {
-  // кирпич
-  TEX.brick = makeTex(function (x) {
-    x.fillStyle = '#8f4636'; x.fillRect(0, 0, 128, 128);
-    var bh = 16, bw = 42;
-    for (var r = 0; r < 8; r++) {
-      var off = (r % 2) * (bw / 2);
-      for (var col = -1; col < 4; col++) {
-        var h1 = 8 + ((r * 7 + col * 13 + 40) % 14);
-        x.fillStyle = 'hsl(' + h1 + ',46%,' + (36 + ((r * 11 + col * 5 + 200) % 12)) + '%)';
-        x.fillRect(col * bw + off + 1, r * bh + 1, bw - 2, bh - 2);
-      }
-    }
-    x.strokeStyle = 'rgba(235,224,210,0.85)'; x.lineWidth = 2;
-    for (var y = 0; y <= 128; y += 16) { x.beginPath(); x.moveTo(0, y); x.lineTo(128, y); x.stroke(); }
-    for (var r2 = 0; r2 < 8; r2++) {
-      var o2 = (r2 % 2) * (bw / 2);
-      for (var cx = o2; cx < 128 + bw; cx += bw) { x.beginPath(); x.moveTo(cx, r2 * 16); x.lineTo(cx, r2 * 16 + 16); x.stroke(); }
-    }
-  });
-  // бревно (сруб)
-  TEX.wood = makeTex(function (x) {
-    x.fillStyle = '#6e4626'; x.fillRect(0, 0, 128, 128);
-    for (var r = 0; r < 8; r++) {
-      x.fillStyle = 'hsl(27,42%,' + (30 + ((r * 17) % 14)) + '%)';
-      x.fillRect(0, r * 16 + 1, 128, 14);
-      x.fillStyle = 'rgba(0,0,0,0.35)'; x.fillRect(0, r * 16, 128, 2);
-      // торцы брёвен
-      x.beginPath(); x.arc(6, r * 16 + 9, 5, 0, 6.29); x.fillStyle = 'rgba(60,36,16,0.6)'; x.fill();
-    }
-  }, 2, 1.4);
-  // светлая доска
-  TEX.plank = makeTex(function (x) {
-    x.fillStyle = '#a9825a'; x.fillRect(0, 0, 128, 128);
-    for (var r = 0; r < 8; r++) {
-      x.fillStyle = 'hsl(31,32%,' + (52 + ((r * 13) % 12)) + '%)';
-      x.fillRect(0, r * 16 + 1, 128, 14);
-      x.fillStyle = 'rgba(60,40,20,0.4)'; x.fillRect(0, r * 16, 128, 2);
-    }
-  });
-  // тёмное дерево (японский дом)
-  TEX.woodDark = makeTex(function (x) {
-    x.fillStyle = '#33261e'; x.fillRect(0, 0, 128, 128);
-    for (var r = 0; r < 8; r++) {
-      x.fillStyle = 'hsl(20,25%,' + (18 + ((r * 11) % 9)) + '%)';
-      x.fillRect(0, r * 16 + 1, 128, 14);
-      x.fillStyle = 'rgba(0,0,0,0.5)'; x.fillRect(0, r * 16, 128, 2);
-    }
-  });
-  // штукатурка с крапом
-  TEX.plaster = makeTex(function (x) {
-    x.fillStyle = '#f0e7d8'; x.fillRect(0, 0, 128, 128);
-    for (var i = 0; i < 420; i++) {
-      x.fillStyle = 'rgba(80,70,60,' + (0.04 + Math.random() * 0.06) + ')';
-      x.fillRect(Math.random() * 128, Math.random() * 128, 2, 2);
-    }
-  });
-  // камень (башни, фундамент)
-  TEX.stone = makeTex(function (x) {
-    x.fillStyle = '#5d5a52'; x.fillRect(0, 0, 128, 128);
-    for (var r = 0; r < 6; r++) {
-      var off = (r % 2) * 22;
-      for (var col = -1; col < 4; col++) {
-        x.fillStyle = 'hsl(45,6%,' + (38 + ((r * 9 + col * 14 + 300) % 16)) + '%)';
-        x.fillRect(col * 44 + off + 1, r * 21 + 1, 42, 19);
-      }
-    }
-  });
-  // черепица
-  TEX.roof = makeTex(function (x) {
-    x.fillStyle = '#6d3b2b'; x.fillRect(0, 0, 128, 128);
-    for (var r = 0; r < 8; r++) {
-      x.fillStyle = 'hsl(14,32%,' + (30 + ((r * 7) % 10)) + '%)';
-      x.beginPath();
-      x.arc(0, r * 16 + 16, 21, Math.PI, 0); x.fill();
-      x.beginPath(); x.arc(32, r * 16 + 16, 21, Math.PI, 0); x.fill();
-      x.beginPath(); x.arc(64, r * 16 + 16, 21, Math.PI, 0); x.fill();
-      x.beginPath(); x.arc(96, r * 16 + 16, 21, Math.PI, 0); x.fill();
-      x.beginPath(); x.arc(128, r * 16 + 16, 21, Math.PI, 0); x.fill();
-    }
-  }, 3, 2);
-  // полосы маяка
-  TEX.stripes = makeTex(function (x) {
-    for (var r = 0; r < 8; r++) { x.fillStyle = r % 2 ? '#c94f42' : '#f2ede2'; x.fillRect(0, r * 16, 128, 16); }
-  }, 1, 2);
-  // кора
-  TEX.bark = makeTex(function (x) {
-    x.fillStyle = '#6b4a2c'; x.fillRect(0, 0, 128, 128);
-    for (var i = 0; i < 46; i++) {
-      var x0 = Math.random() * 128, w = 2 + Math.random() * 5;
-      x.fillStyle = 'hsl(24,32%,' + (18 + Math.random() * 22) + '%)';
-      x.fillRect(x0, 0, w, 128);
-    }
-    for (var j = 0; j < 130; j++) {
-      x.fillStyle = 'rgba(0,0,0,' + (0.08 + Math.random() * 0.14) + ')';
-      x.fillRect(Math.random() * 128, Math.random() * 128, 3 + Math.random() * 6, 2);
-    }
-  }, 1.2, 2);
-}
-buildTextures();
+
 
 var STONE_MAT = new THREE.MeshPhongMaterial({ map: TEX.stone, shininess: 10, specular: 0x111111 });
 var DOOR_MAT = new THREE.MeshPhongMaterial({ color: 0x4a2f1d, shininess: 40, specular: 0x333333 });

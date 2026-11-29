@@ -47,9 +47,14 @@ async function run() {
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
     const page = await browser.newPage();
     page.on('pageerror', error => console.error('Browser error:', error));
+    await page.evaluateOnNewDocument(() => {
+      window.addEventListener('error', event => { window.__videoError = event.message; });
+    });
     await page.setViewport({ width, height, deviceScaleFactor: 1 });
     await page.goto(`http://127.0.0.1:${server.address().port}/?video=1`, { waitUntil: 'networkidle0', timeout: 60000 });
-    await page.waitForFunction('window.videoReady === true', { timeout: 60000 });
+    await page.waitForFunction('window.videoReady === true || window.__videoError', { timeout: 60000 });
+    const pageError = await page.evaluate(() => window.__videoError);
+    if (pageError) throw new Error(`Browser startup: ${pageError}`);
     await page.evaluate(async () => {
       await Promise.all(['assets/nin.png', 'assets/vlad.png'].map(src => new Promise((resolve, reject) => {
         const img = new Image(); img.onload = resolve; img.onerror = () => reject(new Error('Cannot load ' + src)); img.src = src;
@@ -90,4 +95,9 @@ async function run() {
     server.close();
   }
 }
-run().catch(error => { console.error(error); process.exitCode = 1; });
+run().catch(error => {
+  console.error(error);
+  // GitHub annotations remain accessible even when the detailed logs cannot be downloaded.
+  if (process.env.GITHUB_ACTIONS) console.error('::error::' + String(error.message).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A'));
+  process.exitCode = 1;
+});
