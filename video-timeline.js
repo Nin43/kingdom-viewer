@@ -8,9 +8,11 @@
     { t: 0, theta: 0.50, phi: 0.92, radius: 51, target: [0, 0, 0] },
     { t: 8, theta: 0.85, phi: 0.93, radius: 39, target: [0, 0, 0] },
     { t: 16, theta: 1.10, phi: 1.10, radius: 11, target: [0, 0.8, 0] },
-    { t: 24, theta: 1.72, phi: 1.13, radius: 10, target: [-1.6, 1.1, 2.7] },
-    { t: 34, theta: 2.25, phi: 0.92, radius: 23, target: [0, 0.4, 0] },
-    { t: 46, theta: 2.80, phi: 0.91, radius: 44, target: [0, 0, 0] },
+    { t: 22, theta: 1.55, phi: 1.05, radius: 37, target: [0, 0.8, 0] },
+    { t: 34, theta: 2.25, phi: 0.92, radius: 40, target: [0, 0.4, 0] },
+    { t: 41, theta: 2.55, phi: 1.0, radius: 58, target: [-7, 4, -3] },
+    { t: 46, theta: 2.80, phi: 1.0, radius: 58, target: [-7, 4, -3] },
+    { t: 52, theta: 3.10, phi: 0.9, radius: 49, target: [0, 0, 0] },
     { t: 57, theta: 3.30, phi: 0.90, radius: 49, target: [0, 0, 0] }
   ];
   function frame(seconds, count) {
@@ -21,18 +23,20 @@
     u = u * u * (3 - 2 * u);
     function lerp(x, y) { return x + (y - x) * u; }
     var title = '', subtitle;
-    if (t < 8) { title = 'НАШ МИР'; subtitle = 'Мир родился благодаря 1000 подписчикам.'; }
+    if (t < 8) { title = 'НАШ МИР'; subtitle = 'Нас уже тысяча, и у нас появился свой мир. Вот наш остров!'; }
     else if (t < 17) { title = count >= 1010 ? 'ПЕРВАЯ ВЕХА' : 'ПЕРВЫЙ ШАГ'; subtitle = count >= 1010 ? 'На отметке 1010 на острове появился костёр.' : 'На отметке 1010 на острове появится костёр.'; }
     else if (t < 22) { subtitle = 'Нин и Владыка встречают вас в Королевстве. Дома появятся по списку владельца.'; }
-    else if (t < 26) { title = '1050'; subtitle = 'На следующей вехе вдоль дорог загорятся фонари.'; }
+    else if (t < 26) { title = '1050'; subtitle = 'Плюс пятьдесят — вдоль дорог засияют фонари.'; }
     else if (t < 31) { title = '1100'; subtitle = 'На этой вехе появится щит.'; }
-    else if (t < 36) { title = '1250'; subtitle = 'Появятся река и мост.'; }
-    else if (t < 41) { title = '1500'; subtitle = 'Остров окружат стена и ворота.'; }
-    else if (t < 45) { title = '2000'; subtitle = 'Появится второй остров.'; }
-    else if (t < 49) { title = '2000'; subtitle = 'Владыка мечтает о троне на новом острове.'; }
-    else { title = 'ПРОДОЛЖЕНИЕ ВМЕСТЕ'; subtitle = 'Подписывайся на @ooo_NiN и расскажи, каким ты видишь наш мир.'; }
+    else if (t < 36) { title = '1250'; subtitle = 'Плюс двести пятьдесят — слева потечёт река, и встанет мост.'; }
+    else if (t < 41) { title = '1500'; subtitle = 'Плюс пятьсот — вокруг вырастет стена с воротами.'; }
+    else if (t < 45) { title = '2000'; subtitle = 'А плюс тысяча — над нами появится целый второй остров!'; }
+    else if (t < 49) { title = '2000'; subtitle = 'А трон мне там будет?'; }
+    else { title = 'ПРОДОЛЖЕНИЕ ВМЕСТЕ'; subtitle = 'Подписывайся, ставь лайк и расскажи в комментариях о своём доме!'; }
+    // Only the video displays a hypothetical future; the real counter stays unchanged.
+    var previewCount = t < 22 || t >= 49 ? null : t < 26 ? 1050 : t < 31 ? 1100 : t < 36 ? 1250 : t < 41 ? 1500 : 2000;
     return { theta: lerp(a.theta, b.theta), phi: lerp(a.phi, b.phi), radius: lerp(a.radius, b.radius),
-      target: a.target.map(function (v, j) { return lerp(v, b.target[j]); }), title: title, subtitle: subtitle };
+      target: a.target.map(function (v, j) { return lerp(v, b.target[j]); }), title: title, subtitle: subtitle, previewCount: previewCount };
   }
   return { frame: frame, duration: 57 };
 });

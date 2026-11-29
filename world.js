@@ -1563,6 +1563,15 @@ function animate(videoTime, videoStep) {
 
   if (videoMode) {
     var shot = window.VideoTimeline.frame(t0, count);
+    // Visualize planned stages only in the isolated video mode. Never change the
+    // real counter, personal world, or the normal site state.
+    var visualCount = shot.previewCount === null ? count : Math.max(count, shot.previewCount);
+    gFire.visible = visualCount >= 1010;
+    gLamps.visible = visualCount >= 1050;
+    gShield.visible = visualCount >= 1100;
+    gRiver.visible = visualCount >= 1250;
+    gWall.visible = visualCount >= 1500;
+    gSecond.visible = visualCount >= 2000;
     orbit.theta = shot.theta; orbit.phi = shot.phi; orbit.radius = shot.radius;
     orbit.target.set(shot.target[0], shot.target[1], shot.target[2]);
     window.updateVideoOverlay(shot, count);

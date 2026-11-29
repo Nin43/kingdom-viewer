@@ -15,5 +15,8 @@ test('campfire text respects the actual milestone', () => {
 test('archive soundtrack cues match future milestones on screen', () => {
   for (const [time, title] of [[22.3, '1050'], [26.3, '1100'], [31.3, '1250'], [36.3, '1500'], [41.1, '2000'], [45.3, '2000']]) {
     assert.equal(timeline.frame(time, 1026).title, title);
+    assert.equal(timeline.frame(time, 1026).previewCount, Number(title));
   }
+  assert.equal(timeline.frame(21, 1026).previewCount, null);
+  assert.equal(timeline.frame(49, 1026).previewCount, null);
 });
