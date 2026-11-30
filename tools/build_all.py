@@ -68,6 +68,11 @@ def seg_slides(pages, dst, key="pages"):
 def main():
     os.makedirs(OUT, exist_ok=True)
     parts = []
+    import royals_scene
+    royals_scene.main()
+    parts.append(seg_slides(json.load(open("out/royals.json", encoding="utf-8"))["pages"],
+                            f"{OUT}/seg0_royals.mp4"))
+    print("0/5 король и королева ok", flush=True)
     parts.append(seg_rollcall())
     print("1/5 перекличка ok", flush=True)
     # бой
@@ -92,7 +97,7 @@ def main():
         parts.append(f"{OUT}/{name}.mp4")
     print("4/5 призыв и списки ok", flush=True)
     import final
-    final.concat(parts, f"{OUT}/series2.mp4")
+    final.speed(parts, f"{OUT}/series2_fast.mp4", factor=3.0)
     print("5/5 готово", flush=True)
 
 

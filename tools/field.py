@@ -311,14 +311,14 @@ class Fighter:
         sh = soft_shadow(w, h)
         canvas.alpha_composite(sh, (int(sx - sh.width / 2), int(sy - sh.height * 0.60)))
 
-    def draw_name(self, canvas, cam, t, used, maxw=None, base=17):
+    def draw_name(self, canvas, cam, t, used, maxw=None, base=20):
         if not self.show_name:
             return
         b = self.box(cam, t)
         if b is None:
             return
         bx, by, w, h, sx, sy = b
-        mx = maxw or VW * 0.36
+        mx = maxw or VW * 0.34
         top = by - 4 - self.name_lift
         for _ in range(8):
             cand = (sx - mx, top - 32, sx + mx, top + 3)
@@ -327,7 +327,7 @@ class Fighter:
                 break
             top -= 20
         used.append((sx - mx, top - 32, sx + mx, top + 3))
-        scene.name_above(canvas, self.f["user"], sx, top, mx, base=base)
+        scene.name_plate(canvas, self.f["user"], sx, top, mx, base=base)
 
 
 

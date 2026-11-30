@@ -343,127 +343,184 @@ def build_background(with_castles=True):
 # =====================================================================
 #  ГЕРОИ
 # =====================================================================
-def draw_queen(h=230):
-    """Королева Леса — 1:1 по 1-й серии."""
-    k = h / 209.0
-    Wl, Hl = 152 * k, 232 * k
+def _royal_base(h, robe, robe_d, belt=None, hair=False):
+    """общая основа короля и королевы: голова, туловище, руки, ноги, обувь"""
+    k = h / 230.0
+    Wl, Hl = 190 * k, 260 * k
     layer = new_layer(Wl, Hl)
     d = ImageDraw.Draw(layer)
     X = lambda v: v * k
-    cx, oy = X(76), X(6)
+    cx = X(95)
+    head_r = X(34)
+    head_cy = X(74)
+    body_top, body_bot = X(112), X(188)
+    foot_y = X(250)
+    return k, layer, d, X, cx, head_r, head_cy, body_top, body_bot, foot_y
 
-    def Y(v):
-        return oy + X(v)
 
-    head_r = X(30)
-    head_cy = Y(58)
-    body_top, body_bot = Y(94), Y(226)
+def draw_queen(h=300):
+    """Королева Леса — в стиле канала: платье, руки, туфли, корона."""
+    k = h / 230.0
+    Wl, Hl = 200 * k, 268 * k
+    layer = new_layer(Wl, Hl)
+    d = ImageDraw.Draw(layer)
+    X = lambda v: v * k
+    cx = X(100)
+    head_r = X(34)
+    head_cy = X(76)
+    body_top, body_bot = X(114), X(214)
+    foot_y = X(254)
+    LWk = int(LW * SS)
 
-    # --- волосы (сзади) ---
-    d.rounded_rectangle([S(cx - head_r - X(8)), S(head_cy - X(24)),
-                         S(cx + head_r + X(8)), S(body_top + X(46))],
-                        radius=S(head_r + X(4)), fill=HAIR, outline=OUT,
-                        width=int(LW * SS))
-    # --- платье ---
-    poly(d, [(cx - X(31), body_top), (cx + X(31), body_top),
-             (cx + X(57), body_bot), (cx - X(57), body_bot)], QUEEN_GREEN)
+    # ---- платье (трапеция) ----
+    poly(d, [(cx - X(30), body_top), (cx + X(30), body_top),
+             (cx + X(58), body_bot), (cx - X(58), body_bot)], QUEEN_GREEN)
+    # подол-кайма
+    poly(d, [(cx - X(55), body_bot - X(16)), (cx + X(55), body_bot - X(16)),
+             (cx + X(58), body_bot), (cx - X(58), body_bot)], QUEEN_GREEN_D)
     # пояс
-    poly(d, [(cx - X(44), Y(150)), (cx + X(44), Y(150)),
-             (cx + X(45), Y(166)), (cx - X(45), Y(166))], QUEEN_GREEN_D)
-    # --- руки ---
+    poly(d, [(cx - X(40), X(150)), (cx + X(40), X(150)),
+             (cx + X(42), X(166)), (cx - X(42), X(166))], GOLD_D)
+
+    # ---- ноги и туфли ----
     for sgn in (-1, 1):
-        px, py = cx + sgn * X(30), body_top + X(2)
-        hx, hy = cx + sgn * X(52), Y(176)
+        lx = cx + sgn * X(20)
+        d.rounded_rectangle([S(lx - X(9)), S(body_bot - X(6)),
+                             S(lx + X(9)), S(foot_y - X(12))],
+                            radius=S(X(9)), fill=SKIN, outline=OUT, width=LWk)
+        ell(d, (lx - X(13), foot_y - X(16), lx + X(15), foot_y), (92, 64, 40))
+
+    # ---- руки ----
+    for sgn in (-1, 1):
+        px, py = cx + sgn * X(28), body_top + X(6)
+        hx, hy = cx + sgn * X(52), X(176)
         poly(d, [(px - X(10), py), (px + X(9), py),
                  (hx + sgn * X(8), hy), (hx - sgn * X(10), hy)], QUEEN_GREEN)
-        ell(d, (hx - X(11), hy - X(10), hx + X(11), hy + X(12)), SKIN)
-    # --- голова ---
+        ell(d, (hx - X(11), hy - X(9), hx + X(11), hy + X(13)), SKIN)
+
+    # ---- волосы сзади ----
+    d.rounded_rectangle([S(cx - head_r - X(9)), S(head_cy - X(28)),
+                         S(cx + head_r + X(9)), S(body_top + X(16))],
+                        radius=S(head_r + X(2)), fill=HAIR, outline=OUT, width=LWk)
+    # ---- голова ----
     ell(d, (cx - head_r, head_cy - head_r, cx + head_r, head_cy + head_r), SKIN)
     # боковые пряди
     for sgn in (-1, 1):
-        x0 = cx + (X(20) if sgn > 0 else -X(46))
-        d.pieslice([S(x0), S(head_cy - X(30)),
-                    S(x0 + X(26)), S(head_cy + X(26))],
+        x0 = cx + (X(20) if sgn > 0 else -X(47))
+        d.pieslice([S(x0), S(head_cy - X(28)), S(x0 + X(27)), S(head_cy + X(30))],
                    90 if sgn < 0 else 270, 270 if sgn < 0 else 90,
-                   fill=HAIR, outline=OUT, width=int(4 * SS))
+                   fill=HAIR, outline=OUT, width=LWk)
     # чёлка
     d.pieslice([S(cx - head_r - X(1)), S(head_cy - head_r - X(2)),
-                S(cx + head_r + X(1)), S(head_cy - X(4))], 180, 360,
-               fill=HAIR, outline=OUT, width=int(4 * SS))
+                S(cx + head_r + X(1)), S(head_cy - X(2))], 180, 360,
+               fill=HAIR, outline=OUT, width=LWk)
     # глаза
     for sgn in (-1, 1):
-        ex = cx + sgn * X(11)
-        ell(d, (ex - X(4), head_cy - X(4), ex + X(4), head_cy + X(4)), OUT, w=0, outline=None)
+        ex = cx + sgn * X(12)
+        ell(d, (ex - X(5), head_cy - X(4), ex + X(5), head_cy + X(6)), OUT,
+            w=0, outline=None)
     # щёки
     for sgn in (-1, 1):
-        ex = cx + sgn * X(19)
-        ell(d, (ex - X(7), head_cy + X(6), ex + X(7), head_cy + X(17)), CHEEK, w=0, outline=None)
+        ex = cx + sgn * X(22)
+        ell(d, (ex - X(8), head_cy + X(8), ex + X(8), head_cy + X(20)), CHEEK,
+            w=0, outline=None)
     # улыбка
-    d.arc([S(cx - X(12)), S(head_cy + X(3)), S(cx + X(12)), S(head_cy + X(21))],
+    d.arc([S(cx - X(13)), S(head_cy + X(4)), S(cx + X(13)), S(head_cy + X(23))],
           20, 160, fill=OUT, width=int(4 * SS))
-    # --- корона ---
-    cw = X(25)
-    ctop = Y(0)
-    poly(d, [(cx - cw, Y(30)), (cx + cw, Y(30)),
-             (cx + cw, ctop + X(14)), (cx + X(11), ctop + X(5)),
-             (cx, ctop), (cx - X(11), ctop + X(5)), (cx - cw, ctop + X(14))], GOLD)
-    for dx, dy in ((-cw, ctop + X(16)), (0, ctop), (cw, ctop + X(16))):
-        ell(d, (cx + dx - X(6), dy - X(6), cx + dx + X(6), dy + X(6)), (76, 175, 80))
+
+    # ---- корона ----
+    cw, ctop = X(26), head_cy - head_r - X(30)
+    poly(d, [(cx - cw, head_cy - head_r + X(2)), (cx + cw, head_cy - head_r + X(2)),
+             (cx + cw, ctop + X(12)), (cx + X(13), ctop + X(2)),
+             (cx + X(6), ctop + X(12)), (cx, ctop - X(4)),
+             (cx - X(6), ctop + X(12)), (cx - X(13), ctop + X(2)),
+             (cx - cw, ctop + X(12))], GOLD)
+    for dx, dy in ((-cw, ctop + X(14)), (0, ctop - X(2)), (cw, ctop + X(14))):
+        ell(d, (cx + dx - X(6), dy - X(6), cx + dx + X(6), dy + X(6)),
+            (76, 175, 80))
     return downsample(layer, (int(Wl), int(Hl)))
 
 
-def draw_king(h=230):
-    """Король Пустыни — 1:1 по 1-й серии."""
-    k = h / 209.0
-    Wl, Hl = 152 * k, 232 * k
+def draw_king(h=300):
+    """Король Пустыни — в стиле канала: халат, руки, туфли, корона."""
+    k = h / 230.0
+    Wl, Hl = 200 * k, 268 * k
     layer = new_layer(Wl, Hl)
     d = ImageDraw.Draw(layer)
     X = lambda v: v * k
-    cx, oy = X(76), X(6)
+    cx = X(100)
+    head_r = X(34)
+    head_cy = X(76)
+    body_top, body_bot = X(114), X(212)
+    foot_y = X(252)
+    LWk = int(LW * SS)
 
-    def Y(v):
-        return oy + X(v)
-
-    head_r = X(29)
-    head_cy = Y(66)
-    body_top, body_bot = Y(100), Y(226)
-
-    # --- халат ---
+    # ---- халат ----
     poly(d, [(cx - X(31), body_top), (cx + X(31), body_top),
-             (cx + X(57), body_bot), (cx - X(57), body_bot)], KING_RED)
+             (cx + X(56), body_bot), (cx - X(56), body_bot)], KING_RED)
+    # полы халата
+    line(d, [(cx, body_top + X(10)), (cx, body_bot)],
+         fill=(160, 42, 26), w=int(3 * SS))
     # пояс
-    poly(d, [(cx - X(42), Y(158)), (cx + X(42), Y(158)),
-             (cx + X(43), Y(174)), (cx - X(43), Y(174))], YELLOW_BELT)
-    # --- руки ---
+    poly(d, [(cx - X(42), X(150)), (cx + X(42), X(150)),
+             (cx + X(43), X(168)), (cx - X(43), X(168))], YELLOW_BELT)
+    ell(d, (cx - X(9), X(152), cx + X(9), X(166)), GOLD_D)
+
+    # ---- ноги и туфли ----
     for sgn in (-1, 1):
-        px, py = cx + sgn * X(30), body_top + X(2)
-        hx, hy = cx + sgn * X(52), Y(182)
+        lx = cx + sgn * X(20)
+        d.rounded_rectangle([S(lx - X(9)), S(body_bot - X(6)),
+                             S(lx + X(9)), S(foot_y - X(12))],
+                            radius=S(X(9)), fill=SKIN, outline=OUT, width=LWk)
+        ell(d, (lx - X(13), foot_y - X(16), lx + X(15), foot_y), (92, 64, 40))
+
+    # ---- руки ----
+    for sgn in (-1, 1):
+        px, py = cx + sgn * X(29), body_top + X(6)
+        hx, hy = cx + sgn * X(52), X(178)
         poly(d, [(px - X(10), py), (px + X(9), py),
                  (hx + sgn * X(8), hy), (hx - sgn * X(10), hy)], KING_RED)
-        ell(d, (hx - X(11), hy - X(10), hx + X(11), hy + X(12)), SKIN)
-    # --- голова ---
+        ell(d, (hx - X(11), hy - X(9), hx + X(11), hy + X(13)), SKIN)
+
+    # ---- голова ----
     ell(d, (cx - head_r, head_cy - head_r, cx + head_r, head_cy + head_r), SKIN)
+    # борода
+    d.pieslice([S(cx - head_r + X(2)), S(head_cy + X(4)),
+                S(cx + head_r - X(2)), S(head_cy + X(46))], 0, 180,
+               fill=(96, 62, 38), outline=OUT, width=LWk)
     # глаза
     for sgn in (-1, 1):
-        ex = cx + sgn * X(11)
-        ell(d, (ex - X(4), head_cy - X(6), ex + X(4), head_cy + X(2)), OUT, w=0, outline=None)
+        ex = cx + sgn * X(12)
+        ell(d, (ex - X(5), head_cy - X(7), ex + X(5), head_cy + X(3)), OUT,
+            w=0, outline=None)
+    # брови
+    for sgn in (-1, 1):
+        ex = cx + sgn * X(12)
+        line(d, [(ex - X(9), head_cy - X(15)), (ex + X(8), head_cy - X(17))],
+             fill=(96, 62, 38), w=int(4 * SS))
     # щёки
     for sgn in (-1, 1):
-        ex = cx + sgn * X(18)
-        ell(d, (ex - X(7), head_cy + X(5), ex + X(7), head_cy + X(16)), CHEEK, w=0, outline=None)
-    # усы (две дуги под носом)
-    d.arc([S(cx - X(13)), S(head_cy + X(6)), S(cx - X(1)), S(head_cy + X(19))],
-          200, 355, fill=OUT, width=int(4.5 * SS))
-    d.arc([S(cx + X(1)), S(head_cy + X(6)), S(cx + X(13)), S(head_cy + X(19))],
-          185, 340, fill=OUT, width=int(4.5 * SS))
-    # --- чалма ---
-    tw, th = X(42), X(21)
-    ell(d, (cx - tw, Y(16), cx + tw, Y(16) + 2 * th), TURBAN)
-    # завиток
-    d.arc([S(cx - X(30)), S(Y(-2)), S(cx + X(2)), S(Y(24))], 200, 330,
-          fill=OUT, width=int(4 * SS))
-    # красная точка
-    ell(d, (cx - X(9), Y(22), cx + X(9), Y(40)), RED_DOT)
+        ex = cx + sgn * X(24)
+        ell(d, (ex - X(7), head_cy + X(6), ex + X(7), head_cy + X(17)), CHEEK,
+            w=0, outline=None)
+    # усы
+    for sgn in (-1, 1):
+        d.arc([S(cx + sgn * X(1) - (X(12) if sgn < 0 else 0)),
+               S(head_cy + X(10)),
+               S(cx + sgn * X(1) + (0 if sgn < 0 else X(12))),
+               S(head_cy + X(24))],
+              200 if sgn < 0 else 340, 355 if sgn < 0 else 200,
+              fill=(96, 62, 38), width=int(4 * SS))
+
+    # ---- корона ----
+    cw, ctop = X(25), head_cy - head_r - X(28)
+    poly(d, [(cx - cw, head_cy - head_r + X(4)), (cx + cw, head_cy - head_r + X(4)),
+             (cx + cw, ctop + X(12)), (cx + X(13), ctop + X(2)),
+             (cx + X(5), ctop + X(12)), (cx, ctop - X(4)),
+             (cx - X(5), ctop + X(12)), (cx - X(13), ctop + X(2)),
+             (cx - cw, ctop + X(12))], KING_RED)
+    for dx, dy in ((-cw, ctop + X(14)), (0, ctop - X(2)), (cw, ctop + X(14))):
+        ell(d, (cx + dx - X(6), dy - X(6), cx + dx + X(6), dy + X(6)), GOLD)
     return downsample(layer, (int(Wl), int(Hl)))
 
 

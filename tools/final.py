@@ -40,6 +40,25 @@ def slides_to_video(manifest, dst, key="pages"):
     return dst
 
 
+def speed(parts, dst, factor=3.0, fps=30):
+    """склейка всех блоков и ускорение в factor раз"""
+    tmp = dst.replace(".mp4", "_raw.mp4")
+    with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False,
+                                     encoding="utf-8") as fh:
+        for p in parts:
+            fh.write(f"file '{os.path.abspath(p)}'\n")
+        listing = fh.name
+    vf = f"setpts=PTS/{factor},fps={fps},format=yuv420p"
+    cmd = [FF, "-y", "-hide_banner", "-loglevel", "error",
+           "-f", "concat", "-safe", "0", "-i", listing,
+           "-vf", vf, "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+           "-movflags", "+faststart", dst]
+    subprocess.run(cmd, check=True)
+    os.unlink(listing)
+    print("готово:", dst, os.path.getsize(dst) // 1024 // 1024, "МБ")
+    return dst
+
+
 def concat(parts, dst):
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False,
                                      encoding="utf-8") as fh:
@@ -77,7 +96,7 @@ def main():
     seg.append(slides_to_video("out/outro.json", "out/build/outro.mp4"))
     for s in seg:
         print(os.path.basename(s), probe(s))
-    concat(seg, "out/series2.mp4")
+    speed(seg, "out/series2.mp4", factor=3.0)
 
 
 if __name__ == "__main__":

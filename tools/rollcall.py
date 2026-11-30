@@ -11,12 +11,12 @@ sys.path.insert(0, os.path.dirname(__file__))
 import art
 import scene
 
-COLS, ROWS = 4, 5
+COLS, ROWS = 3, 4
 PER_PAGE = COLS * ROWS
-CELL_W = art.W // COLS          # 144
-ROW_H = 208
-SPRITE_H = 144
-TOP = 132
+CELL_W = art.W // COLS          # 240
+ROW_H = 272
+SPRITE_H = 160
+TOP = 150
 
 F_COL = (38, 104, 54)
 D_COL = (168, 102, 26)
@@ -48,10 +48,10 @@ def draw_page(people, side, i0, total):
         c = scene.blank()
         page_header(c, side, i0, i0 + len(people) - 1, total)
         rows = (len(people) + COLS - 1) // COLS
-        big = 210
-        block_h = rows * 250
+        big = 250
+        block_h = rows * 320
         y0 = max(150, (art.H - block_h) // 2 + 40)
-        scene.shelf(c, people, side, 0, y0, COLS, 250, CELL_W, big,
+        scene.shelf(c, people, side, 0, y0, COLS, 320, CELL_W, big,
                     spread=1.0)
     return c.convert("RGB")
 

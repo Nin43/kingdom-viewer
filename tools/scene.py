@@ -37,7 +37,7 @@ def blank(top=(247, 251, 240), bot=(214, 230, 196)):
     return art.gradient((art.W, art.H), top, bot).convert("RGBA")
 
 
-def _fit(label, maxw, base, min_size=9):
+def _fit(label, maxw, base, min_size=12):
     size = base
     while size >= min_size:
         im = art.text_img(label, size, fill=art.WHITE, stroke=4,
@@ -62,7 +62,7 @@ def _split(name):
     return a, b
 
 
-def name_above(canvas, name, cx, sprite_top, maxw, base=13):
+def name_above(canvas, name, cx, sprite_top, maxw, base=19):
     """ник над головой: 1 строка, а если не влезает — 2 строки"""
     label = "@" + name
     im = _fit(label, maxw, base)
@@ -80,6 +80,33 @@ def name_above(canvas, name, cx, sprite_top, maxw, base=13):
     canvas.alpha_composite(im, (int(cx - im.width / 2),
                                 int(sprite_top - im.height - 1)))
     return im
+
+
+def name_plate(canvas, name, cx, sprite_top, maxw, base=19):
+    """ник на светлой подложке — читается на любом фоне"""
+    label = "@" + name
+    im = _fit(label, maxw, base)
+    lines = [im]
+    if im is None:
+        a, b = _split(name)
+        im1, im2 = _fit(a, maxw, base), _fit(b, maxw - 4, base)
+        if im1 is not None and im2 is not None:
+            lines = [im1, im2]
+        else:
+            lines = [_fit("@" + name, maxw, base, 12)]
+    d = ImageDraw.Draw(canvas, "RGBA")
+    y = sprite_top - sum(l.height for l in lines) - 6
+    for l in lines:
+        if l is None:
+            continue
+        x = int(cx - l.width / 2)
+        x = max(4, min(canvas.width - l.width - 4, x))
+        d.rounded_rectangle([x - 5, y - 2, x + l.width + 5, y + l.height + 1],
+                            radius=6, fill=(255, 252, 244, 214),
+                            outline=(58, 44, 34, 235), width=2)
+        canvas.alpha_composite(l, (x, y))
+        y += l.height + 3
+    return y
 
 
 def sprite(f, side, h, walk=0.0, hurt=False):
@@ -109,7 +136,7 @@ def shelf(canvas, people, side, x0, y0, cols, row_h, cell_w, sprite_h,
         py = int(top + sprite_h - sp.height)
         canvas.alpha_composite(sp, (px, py))
         if show_names:
-            name_above(canvas, f["user"], cx, py - 1, cell_w - 3)
+            name_plate(canvas, f["user"], cx, py - 1, cell_w - 14, base=20)
     rows = (len(people) + cols - 1) // cols
     return rows * row_h
 

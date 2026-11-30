@@ -17,7 +17,7 @@ import field
 import scene
 
 FPS = 30
-HOLD = 2.2
+HOLD = 1.9
 MOVE = 1.1
 N_CLASH = 40
 CX0 = 900
