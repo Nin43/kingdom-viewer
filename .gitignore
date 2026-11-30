@@ -1,8 +1,0 @@
-# рабочие артефакты — не в репозиторий
-.venv/
-analysis/
-dropbox/
-__pycache__/
-*.pyc
-out/
-build/
