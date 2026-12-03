@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.mp4
+*.wav
+*.f32
+qf/
+dropbox/
+nin_*/voice/
+nin_*/audio/
