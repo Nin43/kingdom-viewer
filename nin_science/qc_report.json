@@ -1,0 +1,69 @@
+{
+ "file": "Nin_nose.mp4",
+ "bytes": 8167123,
+ "frames": 1620,
+ "fps": 30.0,
+ "duration_s": 54.0,
+ "width": 720,
+ "height": 1280,
+ "video": "h264 High yuv420p bt709",
+ "audio": "aac 48000 stereo",
+ "decode_errors": false,
+ "watermark_min_std": 4.76,
+ "watermark_frames_low": 0,
+ "luma_min": 28.8,
+ "luma_max": 185.1,
+ "phrases": [
+  {
+   "id": "phrase_01",
+   "rms": 3734.2,
+   "peak": 27570
+  },
+  {
+   "id": "phrase_02",
+   "rms": 3846.3,
+   "peak": 27546
+  },
+  {
+   "id": "phrase_03",
+   "rms": 3773.9,
+   "peak": 27570
+  },
+  {
+   "id": "phrase_04",
+   "rms": 3683.9,
+   "peak": 27570
+  },
+  {
+   "id": "phrase_05",
+   "rms": 3634.1,
+   "peak": 27570
+  },
+  {
+   "id": "phrase_06",
+   "rms": 3543.8,
+   "peak": 28447
+  },
+  {
+   "id": "phrase_07",
+   "rms": 3604.3,
+   "peak": 27573
+  },
+  {
+   "id": "phrase_08",
+   "rms": 3802.2,
+   "peak": 27570
+  },
+  {
+   "id": "phrase_09",
+   "rms": 3849.8,
+   "peak": 27570
+  },
+  {
+   "id": "phrase_10",
+   "rms": 3641.8,
+   "peak": 25003
+  }
+ ],
+ "status": "PASS"
+}
