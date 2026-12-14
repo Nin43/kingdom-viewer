@@ -23,3 +23,12 @@
 - `chars.py` чиби-риг: chibi_parts(head/torso/arm/leg), face_layer (smile/grin/laugh/smug/worried/sad/shout/angry), draw_sergey (бандаж), draw_king (корона+очки), aura_layer, confetti, sparkles.
 - `set.py` фоны (suburb day/sunset/night, city night rooftop) + pill/label/progress_bar/action_button/billboard.
 - `scenes.py` 9 сцен 0–37.82s + EVENTS для SFX; `render.py --preview t,...` для QA-кадров.
+
+## office/ — ремейк стикмен-мульта «Зарплата» (В РАБОТЕ, 2026-12-14)
+- Референс: dropbox/4_5833659000742218923.mp4 (82.6s, 720x1280@24, KIRILLGOES, белый фон, стикмены, офис).
+- Механика: рот 5 состояний (улыбка/линия/точка/овал/большой) по огибающей голоса; руки-капсулы с пивотом в плече, сглаживание 7/с; склейки жёсткие, пропсы pop-in; баннер сверху, сабтитры + оранжевый прогресс-лайн снизу.
+- Ремейк: Нин (значок N на груди), Шеф (круглые очки, фиолет. галстук, усы), Арендодатель (кепка), акцент оранжевый, вотермарк NIN.
+- Ключевое в коде: silhouette() = union белых фигур + MaxFilter для контура; 15 клипов × parts с nsent, make_audio.py делит по тишине; 24fps.
+- СДЕЛАНО: движок (art/chars/set/scenes/render/make_audio), phrases.json (15 клипов), voice c01-c10, QA-шоты всех сцен (проверены).
+- ОСТАЛОСЬ: TTS c11-c15 (voice-00, тексты в phrases.json say), make_audio, full render (~2040 кадров), upload Dropbox /исход.Нин/salary_nin.mp4, commit.
+- ВНИМАНИЕ: --shots рендерит по 1 кадру на part => руки на QA-стиллах mid-transition (не баг; в полном рендере сглаживание по кадрам).
