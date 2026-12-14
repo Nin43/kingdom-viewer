@@ -84,6 +84,11 @@ def chibi_parts(pal, hair_style="spiky", extra=None):
                fill=(240, 240, 240, 255), width=12)
         d.line([15 + tw * 0.5 + 26, 15 + th * 0.45, 15 + tw * 0.5 + vw - 2, 15 + th * 0.45],
                fill=(240, 240, 240, 255), width=12)
+        # Nin "N" emblem on the chest
+        exx, eyy = 15 + tw * 0.5 + vw * 0.5 + 7, 15 + th * 0.24
+        d.ellipse([exx - 34, eyy - 34, exx + 34, eyy + 34], fill=(250, 250, 252, 255),
+                  outline=OUT, width=5)
+        d.text((exx, eyy - 2), "N", font=font(46, 900), fill=(30, 40, 70, 255), anchor="mm")
     img = shade_pass(img, bottom=50, top=22, edge=45, edge_w=9)
     P["torso"] = Part(img, (img.size[0] // 2, 15))
 
@@ -229,9 +234,9 @@ def draw_chibi(canvas, P, pal, feet, scale=1.0, pose=None, flip=False, mood="smi
 SERGEY_PAL = dict(KID_PAL, skin=(255, 216, 180), hair=(52, 36, 28),
                   top=(38, 52, 92), pants=(44, 48, 66), shoes=(240, 240, 244),
                   accent=(238, 124, 44), eye=(96, 64, 42))
-KING_PAL = dict(KID_PAL, skin=(255, 210, 170), hair=(28, 24, 28),
-                top=(240, 190, 60), pants=(240, 190, 60), shoes=(255, 255, 255),
-                accent=(200, 60, 60), eye=(60, 40, 30))
+KING_PAL = dict(KID_PAL, skin=(255, 210, 170), hair=(40, 26, 52),
+                top=(150, 96, 216), pants=(150, 96, 216), shoes=(255, 255, 255),
+                accent=(200, 60, 60), eye=(70, 40, 90))
 
 
 def sergey_parts():

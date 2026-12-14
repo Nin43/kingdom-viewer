@@ -225,8 +225,8 @@ def billboard():
     d.text((20 + w / 2, 240), "БИТВА ЗА АУРУ", font=f_mid, fill=(60, 80, 200, 255), anchor="mm")
     d.text((20 + w / 2, 350), "ЗАВТРА · ГЛАВНАЯ ПЛОЩАДЬ", font=f_sm, fill=(70, 60, 60, 255), anchor="mm")
     f_vs = font(64, 900)
-    d.text((20 + w * 0.28, 500), "КОРОЛЬ", font=f_vs, fill=(200, 160, 30, 255), anchor="mm")
-    d.text((20 + w * 0.72, 500), "СЕРГЕЙ", font=f_vs, fill=(230, 120, 40, 255), anchor="mm")
+    d.text((20 + w * 0.28, 500), "КОРОЛЬ", font=f_vs, fill=(150, 96, 216, 255), anchor="mm")
+    d.text((20 + w * 0.72, 500), "НИН", font=f_vs, fill=(230, 120, 40, 255), anchor="mm")
     # crossed swords
     cx, cy = 20 + w / 2, 500
     for sgn in (-1, 1):

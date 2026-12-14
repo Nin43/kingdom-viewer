@@ -27,6 +27,7 @@ PINK = (255, 110, 180)
 BLUE = (100, 180, 255)
 GREEN = (130, 255, 150)
 RED = (255, 70, 70)
+VIOLET = (170, 120, 255)
 
 SCENES = [
     ("star", 0.0, 5.5), ("king", 5.5, 8.3), ("rage", 8.3, 11.2),
@@ -69,6 +70,7 @@ class Ctx:
         self.bar_empty = S.progress_bar(1000, 0.036)
         self.aura_orange = C.aura_layer(760, 980, ORANGE, seed=1)
         self.aura_gold = C.aura_layer(820, 1040, GOLD, seed=2)
+        self.aura_violet = C.aura_layer(820, 1040, VIOLET, seed=8)
         self.aura_pink = C.aura_layer(760, 980, PINK, seed=3)
         self.aura_blue = C.aura_layer(760, 980, BLUE, seed=4)
         self.aura_green = C.aura_layer(760, 980, GREEN, seed=5)
@@ -78,9 +80,9 @@ class Ctx:
         self.btn_share = S.action_button("ПЕРЕСЫЛКА", "+100 АУРЫ", (250, 180, 60))
         self.btn_sub = S.action_button("ПОДПИСКА", "+500 АУРЫ", (120, 220, 120))
         self.pill_star = S.pill("НОВАЯ ЗВЕЗДА!", (250, 90, 110), fs=72)
-        self.pill_king = S.pill("КОРОЛЬ АУРЫ", GOLD, fg=(60, 44, 8), fs=72)
+        self.pill_king = S.pill("КОРОЛЬ СИЯНИЯ", VIOLET, fs=72)
         self.pill_rage = S.pill("МОЙ СОПЕРНИК?!", (220, 40, 40), fs=72)
-        self.pill_warn = S.pill("СЕРГЕЙ ИСЧЕЗАЕТ!", (220, 40, 40), fs=64)
+        self.pill_warn = S.pill("НИН ИСЧЕЗАЕТ!", (220, 40, 40), fs=64)
         self.lbl_need = S.label("ЧТОБЫ ПОБЕДИТЬ, НУЖНО", fs=68, fill=(255, 255, 255))
         self.lbl_haha = S.label("ХА-ХА-ХА!", fs=120, fill=(255, 230, 120))
         # VS badge
@@ -171,7 +173,7 @@ def sc_star(ctx, t):
 def sc_king(ctx, t):
     world = ctx.bg_sunset.copy()
     feet = (W * 0.5, 2120)
-    aura_pulse(world, ctx.aura_gold, (feet[0], feet[1] - 640), t, base=1.25, speed=3.0)
+    aura_pulse(world, ctx.aura_violet, (feet[0], feet[1] - 640), t, base=1.25, speed=3.0)
     breathe = 2.0 * math.sin(t * 2.2)
     pose = {"armL": 62, "armR": -62, "head": -3 + breathe * 0.4}   # arms folded
     C.draw_king(world, ctx.king, feet, 1.55, pose, False, "smug")
@@ -180,8 +182,7 @@ def sc_king(ctx, t):
         ctx.pill_king.draw(world, (W * 0.5, 420), 0, s)
     s2 = pop_scale(t, 6.0)
     if s2 > 0:
-        pl = S.pill(counter_text(t, 6.0, 9000000, 1.4) + " АУРЫ", GOLD,
-                    fg=(60, 44, 8), fs=64)
+        pl = S.pill(counter_text(t, 6.0, 9000000, 1.4) + " АУРЫ", VIOLET, fs=64)
         pl.draw(world, (W * 0.5, 640), 0, s2)
     cam = ctx.cam("king", zoom=lerp(1.0, 1.22, clamp((t - 5.5) / 2.8)), cx=0.5, cy=0.5)
     return cam.apply(world)
@@ -241,7 +242,7 @@ def sc_billboard(ctx, t):
 def sc_versus(ctx, t):
     world = layer(W, H)
     # diagonal split: gold left / blue right
-    left = vgrad_img(W, H, (250, 196, 70, 255), (220, 120, 40, 255))
+    left = vgrad_img(W, H, (196, 150, 250, 255), (120, 60, 190, 255))
     right = vgrad_img(W, H, (60, 90, 190, 255), (36, 40, 90, 255))
     mask = Image.new("L", (W, H), 0)
     md = ImageDraw.Draw(mask)
@@ -254,7 +255,7 @@ def sc_versus(ctx, t):
     # combatants
     kf = (W * 0.28, 2080)
     sf = (W * 0.74, 2080)
-    aura_pulse(world, ctx.aura_gold, (kf[0], kf[1] - 560), t, base=1.1, speed=5.0)
+    aura_pulse(world, ctx.aura_violet, (kf[0], kf[1] - 560), t, base=1.1, speed=5.0)
     aura_pulse(world, ctx.aura_orange, (sf[0], sf[1] - 560), t, base=0.9, speed=5.5)
     C.draw_king(world, ctx.king, kf, 1.3, {"armL": 62, "armR": -62}, False, "smug")
     C.draw_sergey(world, ctx.sergey, sf, 1.2,
@@ -265,7 +266,7 @@ def sc_versus(ctx, t):
         ctx.vs_badge.draw(world, (W * 0.5, 1230), 6 * math.sin(t * 3), s)
     # counters
     if t > 15.0:
-        pl = S.pill(counter_text(t, 15.0, 9000000, 1.6), GOLD, fg=(60, 44, 8), fs=56)
+        pl = S.pill(counter_text(t, 15.0, 9000000, 1.6), VIOLET, fs=56)
         pl.draw(world, (kf[0], 760), 0, pop_scale(t, 15.0))
     if t > 19.0:
         pl = S.pill(counter_text(t, 19.0, 356000, 1.2), ORANGE, fs=56)
@@ -352,7 +353,7 @@ def sc_cta(ctx, t):
 def sc_laugh(ctx, t):
     world = ctx.bg_sunset.copy()
     feet = (W * 0.5, 2090)
-    aura_pulse(world, ctx.aura_gold, (feet[0], feet[1] - 620), t, base=1.2, speed=6)
+    aura_pulse(world, ctx.aura_violet, (feet[0], feet[1] - 620), t, base=1.2, speed=6)
     bob = abs(math.sin(t * 7)) * 24
     pose = {"armL": 48, "armR": -48, "head": -10 - 4 * math.sin(t * 7), "lean": -4}
     C.draw_king(world, ctx.king, (feet[0], feet[1] - bob), 1.55, pose, False, "laugh")
