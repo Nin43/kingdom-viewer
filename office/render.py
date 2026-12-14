@@ -1,0 +1,185 @@
+"""Render: frames -> ffmpeg pipe (video_only.mp4) -> mux with mix.wav -> salary_nin.mp4
+Modes:
+  (no args)          full render + mux
+  --preview t,...    render single frames at given seconds to prev_<t>.jpg
+  --shots            one QA frame per part (2s per part, synthetic timing) to qa/shots/*.jpg
+"""
+import json, math, os, subprocess, sys
+import numpy as np
+from PIL import Image, ImageDraw
+import imageio_ffmpeg
+
+from art import *
+import scenes
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+FF = imageio_ffmpeg.get_ffmpeg_exe()
+
+def load_timing():
+    return json.load(open(os.path.join(BASE, "timing.json")))
+
+class AnimState:
+    def __init__(s):
+        s.arms = {}
+        s.prev_part = None
+
+    def update(s, part, dt):
+        gest = part.get("gest", {})
+        targets = {}
+        for k in ("nin_l", "nin_r", "boss_l", "boss_r"):
+            v = gest.get(k)
+            targets[k] = 10.0 if (v is None or v == "phone") else float(v)
+        if s.prev_part is not part:
+            s.prev_part = id(part)
+        for k, tv in targets.items():
+            cur = s.arms.get(k, 10.0)
+            s.arms[k] = cur + (tv - cur) * min(1.0, dt * 7.0)
+        return s.arms
+
+def mouth_states(phrase, lt, part):
+    spk = part["spk"]
+    res = {"nin": 0, "boss": 0, "land": 0}
+    if spk in res:
+        env = phrase["env"]
+        i = min(len(env) - 1, max(0, int(lt * FPS)))
+        e = env[i]
+        st = 0 if e < 0.05 else (2 if e < 0.16 else (3 if e < 0.40 else 4))
+        res[spk] = st
+    return res
+
+def find_phrase(phrases, t):
+    for ph in phrases:
+        if ph["t0"] <= t < ph["t0"] + ph["dur"]:
+            return ph, t - ph["t0"]
+    return None, 0.0
+
+def find_part(phrase, lt):
+    for p in phrase["parts"]:
+        if p["t0"] - phrase["t0"] - 0.0001 <= lt < p["t0"] - phrase["t0"] + p["dur"]:
+            return p, lt - (p["t0"] - phrase["t0"])
+    return phrase["parts"][-1], lt
+
+def draw_banner(d, part):
+    banner = part.get("banner")
+    if not banner:
+        return
+    style = part.get("bstyle", "black")
+    if style == "red":
+        d.rounded_rectangle([S(30), S(84), S(690), S(158)], radius=S(20), fill=ORANGE, outline=INK, width=S(4))
+        ctext(d, S(360), S(122), banner, F(S(34)), WHITE)
+    else:
+        ctext(d, S(360), S(122), banner, F(S(44)), INK)
+
+def draw_bubble(d, part):
+    bub = part.get("bubble")
+    if not bub:
+        return
+    fnt = F(S(34))
+    tw = text_w(d, bub, fnt)
+    w = tw + S(80)
+    cx = S(360)
+    d.rounded_rectangle([cx - w // 2, S(420), cx + w // 2, S(516)], radius=S(24),
+                        fill=WHITE, outline=INK, width=S(4))
+    ctext(d, cx, S(468), bub, fnt, INK)
+
+def draw_subtitle(d, part, phrase_prog):
+    text = part["text"]
+    fnt = F(S(32))
+    lines = wrap2(d, text, fnt, S(640))
+    if len(lines) == 1:
+        ctext(d, S(360), S(1122), lines[0], fnt, INK)
+    else:
+        ctext(d, S(360), S(1098), lines[0], fnt, INK)
+        ctext(d, S(360), S(1148), lines[1], fnt, INK)
+    # progress underline
+    wmax = 240
+    d.rectangle([S(40), S(1230), S(40 + int(wmax * phrase_prog)), S(1237)], fill=ORANGE)
+
+def draw_watermark(d):
+    ctext(d, S(360), S(64), "NIN", F(S(24)), GRAY)
+
+def render_frame(t, timing, state):
+    img = Image.new("RGBA", (DW, DH), WHITE + (255,))
+    d = ImageDraw.Draw(img)
+    phrases = timing["phrases"]
+    ph, lt = find_phrase(phrases, t)
+    if ph is not None:
+        part, plt = find_part(ph, lt)
+        arms = state.update(part, 1.0 / FPS)
+        mouths = mouth_states(ph, lt, part)
+        scenes.draw(img, d, part, mouths, arms)
+        draw_banner(d, part)
+        draw_bubble(d, part)
+        draw_subtitle(d, part, min(1.0, lt / max(0.01, ph["dur"])))
+    draw_watermark(d)
+    return img
+
+def main_full():
+    timing = load_timing()
+    total = timing["duration"]
+    n = int(round(total * FPS))
+    state = AnimState()
+    vpath = os.path.join(BASE, "video_only.mp4")
+    cmd = [FF, "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+           "-r", str(FPS), "-i", "-",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+           "-movflags", "+faststart", vpath]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for i in range(n):
+        t = i / FPS
+        img = render_frame(t, timing, state).resize((W, H), Image.LANCZOS).convert("RGB")
+        proc.stdin.write(img.tobytes())
+        if i % (FPS * 5) == 0:
+            print(f"frame {i}/{n} ({100*i//n}%)", flush=True)
+    proc.stdin.close()
+    proc.wait()
+    # mux + bt709
+    out = os.path.join(BASE, "salary_nin.mp4")
+    subprocess.run([FF, "-y", "-i", vpath, "-i", os.path.join(BASE, "mix.wav"),
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest",
+                    "-bsf:v", "h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1",
+                    out], check=True, capture_output=True)
+    print("done:", out)
+
+def main_preview(times):
+    timing = load_timing()
+    state = AnimState()
+    # fast-forward arm state
+    for t in times:
+        img = render_frame(t, timing, state).resize((W, H), Image.LANCZOS).convert("RGB")
+        name = os.path.join(BASE, f"prev_{t}.jpg")
+        img.save(name, quality=88)
+        print("saved", name)
+
+def main_shots():
+    """QA: render 2nd frame of every part using phrases.json with synthetic 2s parts."""
+    os.makedirs(os.path.join(BASE, "qa", "shots"), exist_ok=True)
+    phr = json.load(open(os.path.join(BASE, "phrases.json")))["phrases"]
+    timing = {"phrases": []}
+    t = 0.0
+    for ph in phr:
+        dur = len(ph["parts"]) * 2.0
+        parts = []
+        for i, p in enumerate(ph["parts"]):
+            q = dict(p); q["t0"] = t + i * 2.0; q["dur"] = 2.0
+            parts.append(q)
+        timing["phrases"].append({"id": ph["id"], "t0": t, "dur": dur,
+                                  "env": [0.7] * int(dur * FPS), "parts": parts})
+        t += dur + 0.5
+    state = AnimState()
+    for ph in timing["phrases"]:
+        for p in ph["parts"]:
+            tt = p["t0"] + 0.8
+            img = render_frame(tt, timing, state).resize((W, H), Image.LANCZOS).convert("RGB")
+            shot = p["shot"]
+            name = os.path.join(BASE, "qa", "shots", f"{ph['id']}_{shot}_{p.get('stage','')}.jpg")
+            img.save(name, quality=85)
+    print("shots rendered")
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--preview":
+        main_preview([float(x) for x in sys.argv[2].split(",")])
+    elif len(sys.argv) > 1 and sys.argv[1] == "--shots":
+        main_shots()
+    else:
+        main_full()

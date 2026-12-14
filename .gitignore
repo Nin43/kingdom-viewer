@@ -8,3 +8,13 @@ aura/timing.json
 aura/__pycache__/
 aura/qa/
 aura/aura_battle_nin.mp4
+office/qa/
+office/prev_*.jpg
+office/sheet_*.jpg
+office/mix.wav
+office/timing.json
+office/video_only.mp4
+office/salary_nin.mp4
+office/__pycache__/
+ref/
+dropbox/
