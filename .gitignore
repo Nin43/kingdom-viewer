@@ -18,3 +18,11 @@ office/salary_nin.mp4
 office/__pycache__/
 ref/
 dropbox/
+printer/qa/
+printer/prev_*.jpg
+printer/mix.wav
+printer/timing.json
+printer/video_only.mp4
+printer/master_nin.mp4
+printer/voice/spd/
+ref2/

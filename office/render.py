@@ -106,6 +106,19 @@ def draw_subtitle(d, part, phrase_prog):
 def draw_watermark(d):
     ctext(d, S(360), S(64), "NIN", F(S(24)), GRAY)
 
+def hold_part(phrases, t):
+    """Scene to show in gaps: previous phrase's last part (first part before start,
+    last part after the end)."""
+    prev = None
+    for q in phrases:
+        if q["t0"] + q["dur"] <= t + 1e-6:
+            prev = q
+        elif q["t0"] > t:
+            break
+    if prev is None:
+        return phrases[0]["parts"][0]
+    return prev["parts"][-1]
+
 def render_frame(t, timing, state):
     img = Image.new("RGBA", (DW, DH), WHITE + (255,))
     d = ImageDraw.Draw(img)
@@ -119,6 +132,12 @@ def render_frame(t, timing, state):
         draw_banner(d, part)
         draw_bubble(d, part)
         draw_subtitle(d, part, min(1.0, lt / max(0.01, ph["dur"])))
+    elif phrases:
+        part = hold_part(phrases, t)
+        arms = state.update(part, 1.0 / FPS)
+        scenes.draw(img, d, part, {"nin": 0, "boss": 0, "land": 0}, arms)
+        draw_banner(d, part)
+        draw_subtitle(d, part, 1.0)
     draw_watermark(d)
     return img
 
