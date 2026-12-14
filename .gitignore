@@ -1,0 +1,10 @@
+.venv/
+aura/prev_*.jpg
+aura/sheet_*.jpg
+aura/t_*.jpg
+aura/video_only.mp4
+aura/mix.wav
+aura/timing.json
+aura/__pycache__/
+aura/qa/
+aura/aura_battle_nin.mp4

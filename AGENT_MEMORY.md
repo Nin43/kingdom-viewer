@@ -1,0 +1,24 @@
+# AGENT_MEMORY — видео-пайплайн Nin (kingdom-viewer)
+
+## Доставленные видео (Dropbox `/исход.Нин/`)
+1. **morok_wheel_nin.mp4** — rev `016625a2dc4f42d000000034bf09651` («Морок Одноглазый», v2)
+2. **kingdom_battle_nin.mp4** — rev `01662570631c23e000000034bf09651`
+3. **underbed_wheel_nin.mp4** — rev `016626d93f257e7000000034bf09651` (46.3 MB, 76.1s)
+4. **aura_battle_nin.mp4** — rev `0166294563920f1000000034bf09651` (13.3 MB, 37.8s) — «Битва за ауру»: Сергей vs Король Ауры, 9 сцен, TTS voice-00, караоке-субтитры, BT.709
+
+## Пайплайн (проверен ×3)
+`phrases.json` (t0,text,say) → TTS generate_speech voice-00 (≤10 успешных/ход, лимит считает и падения) → `make_audio.py` (SR_IN=44100! пишет mix.wav + timing.json) → `render.py` (полный рендер в фоне, ~1 кадр/сек) → BT.709: `ffmpeg -c copy -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1` → Dropbox upload_file (≤100MB) → коммит.
+
+## Главные уроки
+- **`Part.draw` пивот**: PIL rotate(+a) — CCW; пивот: npx=cw/2+dx·cos+dy·sin, npy=ch/2−dx·sin+dy·cos (в старой копии был знак минус перепутан — руки «слипались» к лицу). Направление руки=(sinθ,cosθ): вверх-врозь = armL −145/armR +145, скрещены = 62/−62.
+- **Руки рисовать ПОСЛЕ головы** (большая чиби-голова их перекрывает).
+- TTS клипы 44100 Hz mono s16. Модерация TTS блокирует жестокие формулировки — смягчать.
+- Pillow: polygon без joint=; MinFilter только нечётный; градиенты — 4-tuple; RGBA→JPEG только через convert("RGB").
+- **Воркспейс может ПОЛНОСТЬЮ сбрасываться между ходами** (14.12.2026 потерян весь aura/ + underbed/ + коммиты). `.venv` не персистентен — пересоздавать: `python3 -m venv .venv && pip install pillow numpy imageio-ffmpeg`. КОММИТИТЬ И ПУШИТЬ после каждого значимого шага.
+- Восстановление aura-движка из памяти заняло 1 ход — все файлы переписаны заново (art/chars/set/scenes/render/make_audio), задокументированы в коммите `3b9989f`.
+
+## Aura engine (`aura/`)
+- `art.py` SS=2 device 1440×2560, out 720×1280; Camera(crop+zoom), shake_at, damped, vgrad/radial, shade_pass, Part.
+- `chars.py` чиби-риг: chibi_parts(head/torso/arm/leg), face_layer (smile/grin/laugh/smug/worried/sad/shout/angry), draw_sergey (бандаж), draw_king (корона+очки), aura_layer, confetti, sparkles.
+- `set.py` фоны (suburb day/sunset/night, city night rooftop) + pill/label/progress_bar/action_button/billboard.
+- `scenes.py` 9 сцен 0–37.82s + EVENTS для SFX; `render.py --preview t,...` для QA-кадров.
