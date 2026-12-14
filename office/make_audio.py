@@ -2,16 +2,26 @@
 - trims silence, peak-normalizes clips
 - detects sentence-gap silence inside clips and snaps part boundaries (by nsent)
 - computes per-frame RMS envelope (normalized) for mouth animation"""
-import json, wave, os, sys
+import json, wave, os, subprocess
 import numpy as np
+import imageio_ffmpeg
 
+FF = imageio_ffmpeg.get_ffmpeg_exe()
 SR = 44100
 FPS = 24
-GAP = 0.35          # pause between phrases
-START = 0.35        # initial offset
+TEMPO = 1.25        # voice speed-up toward the original's brisk pace
+GAP = 0.30          # pause between phrases
+START = 0.30        # initial offset
 BASE = os.path.dirname(os.path.abspath(__file__))
 
 def load_wav(path):
+    """Load clip, applying pitch-preserving atempo via ffmpeg (cached)."""
+    cache = os.path.join(os.path.dirname(path), "spd", os.path.basename(path))
+    if not os.path.exists(cache) or os.path.getmtime(cache) < os.path.getmtime(path):
+        os.makedirs(os.path.dirname(cache), exist_ok=True)
+        subprocess.run([FF, "-y", "-i", path, "-af", f"atempo={TEMPO}",
+                        "-ac", "1", "-ar", str(SR), cache], check=True, capture_output=True)
+    path = cache
     with wave.open(path, "rb") as w:
         n = w.getnframes()
         data = np.frombuffer(w.readframes(n), dtype=np.int16).astype(np.float32) / 32768.0
@@ -37,21 +47,23 @@ def envelope(x, fps):
     return (e / m) if m > 0 else e
 
 def find_gaps(x, min_len=0.09, thr_rel=0.10):
-    """Return list of (t_center, t_start, t_end) silence gaps inside the clip."""
+    """Return list of (t_center, t_start, t_end) silence gaps inside the clip.
+    Indices of the boolean array are SAMPLES."""
     hop = int(0.01 * SR)
     rms = np.sqrt(np.convolve(x ** 2, np.ones(hop) / hop, mode="same"))
     peak = np.abs(x).max() or 1.0
     silent = rms < thr_rel * peak
     gaps = []
     i = 0
-    while i < len(silent):
+    n = len(silent)
+    while i < n:
         if silent[i]:
             j = i
-            while j < len(silent) and silent[j]:
+            while j < n and silent[j]:
                 j += 1
-            dur = (j - i) * hop / SR
-            if dur >= min_len and i > 0 and j < len(silent):
-                gaps.append((0.5 * (i + j) * hop / SR, i * hop / SR, j * hop / SR))
+            dur = (j - i) / SR
+            if dur >= min_len and i > 0 and j < n:
+                gaps.append((0.5 * (i + j) / SR, i / SR, j / SR))
             i = j
         else:
             i += 1

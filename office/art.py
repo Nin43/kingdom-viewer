@@ -86,6 +86,26 @@ def silhouette(shapes, outline=9):
     out.paste(Image.new("RGBA", (w, h), WHITE + (255,)), (0, 0), fill)
     return out, x0, y0
 
+def fit_font(d, text, maxw, size, floor=16, bold=True):
+    """Largest F() size <= size so text fits maxw."""
+    while size > floor and text_w(d, text, F(S(size), bold)) > maxw:
+        size -= 1
+    return F(S(size), bold)
+
+def wrapn(d, text, font, maxw):
+    """Greedy wrap to N lines fitting maxw."""
+    words = text.split()
+    lines, cur = [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if cur and text_w(d, t, font) > maxw:
+            lines.append(cur); cur = w
+        else:
+            cur = t
+    if cur:
+        lines.append(cur)
+    return lines
+
 def wrap2(d, text, font, maxw):
     """Wrap text to at most 2 lines; returns list of lines."""
     words = text.split()

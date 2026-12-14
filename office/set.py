@@ -62,8 +62,8 @@ def kitchen(d):
         for col in range(2):
             bx0 = 486 + col * 100
             d.rectangle([S(bx0), S(y0 + 30), S(bx0 + 84), S(y0 + 95)], fill=PROP, outline=INK, width=S(3))
-            ctext(d, S(bx0 + 42), S(y0 + 55), "БЕЗ", F(S(20)), INK)
-            ctext(d, S(bx0 + 42), S(y0 + 80), "СОСИСОК", F(S(20)), INK)
+            ctext(d, S(bx0 + 42), S(y0 + 57), "БЕЗ", F(S(15)), INK)
+            ctext(d, S(bx0 + 42), S(y0 + 79), "СОСИСОК", F(S(13)), INK)
     # table with macaroni pack
     d.line([(S(150), S(810)), (S(690), S(810))], fill=INK, width=S(5))
     d.rectangle([S(330), S(730), S(430), S(808)], fill=PROP, outline=INK, width=S(3))
@@ -139,12 +139,22 @@ def red_pill(d, text, y=440, x0=150, x1=570):
     d.rounded_rectangle([S(x0), S(y), S(x1), S(y + 62)], radius=S(31), fill=ORANGE, outline=INK, width=S(4))
     ctext(d, S((x0 + x1) // 2), S(y + 32), text, F(S(28)), WHITE)
 
+def bubble_fit(d, cx, y0, text, boxw, size=22, fill=PROP, edge=PROP_EDGE, color=INK, maxw=240):
+    """Chat bubble sized to wrapped text; text stays inside the box."""
+    fnt = fit_font(d, text, S(maxw), size, floor=13)
+    lines = wrapn(d, text, fnt, S(maxw))
+    lh = S(size + 8)
+    h = lh * len(lines) + S(30)
+    x0, x1 = S(cx) - S(boxw) // 2, S(cx) + S(boxw) // 2
+    d.rounded_rectangle([x0, S(y0), x1, S(y0) + h], radius=S(14), fill=fill, outline=edge, width=S(2))
+    for i, ln in enumerate(lines):
+        ctext(d, S(cx), S(y0) + S(22) + lh * i + lh // 2, ln, fnt, color)
+    return h
+
 def chat_content(d):
     phone_panel(d, "РАБОЧИЙ ЧАТ")
-    msgs = ["КОЛЛЕГИ! СЕРЬЁЗНЕЕ", "ОТНОСИТЕСЬ К ОПОЗДАНИЯМ.", "ДАЖЕ 10 МИНУТ", "ВЛИЯЮТ НА РЕЗУЛЬТАТ"]
-    d.rounded_rectangle([S(425), S(430), S(655), S(700)], radius=S(14), fill=PROP, outline=PROP_EDGE, width=S(2))
-    for i, m in enumerate(msgs):
-        ctext(d, S(540), S(478 + i * 58), m, F(S(22)), INK)
+    bubble_fit(d, 540, 430, "КОЛЛЕГИ! СЕРЬЁЗНЕЕ ОТНОСИТЕСЬ К ОПОЗДАНИЯМ. "
+                            "ДАЖЕ 10 МИНУТ ВЛИЯЮТ НА РЕЗУЛЬТАТ", 240, size=21, maxw=210)
 
 def balance_content(d):
     phone_panel(d, "БАЛАНС")
@@ -153,26 +163,18 @@ def balance_content(d):
 
 def msg_friday_content(d, stage):
     phone_panel(d, "КОМПАНИЯ")
-    d.rounded_rectangle([S(425), S(430), S(655), S(560)], radius=S(14), fill=ORANGE, outline=INK, width=S(3))
-    ctext(d, S(540), S(472), "ПО ЗАРПЛАТЕ", F(S(22)), WHITE)
-    ctext(d, S(540), S(505), "ОРИЕНТИРУЕМСЯ", F(S(22)), WHITE)
-    ctext(d, S(540), S(538), "НА ПЯТНИЦУ", F(S(22)), WHITE)
+    bubble_fit(d, 540, 430, "ПО ЗАРПЛАТЕ ОРИЕНТИРУЕМСЯ НА ПЯТНИЦУ", 240, size=21,
+               fill=ORANGE, edge=INK, color=WHITE, maxw=210)
     if stage >= 2:
-        d.rounded_rectangle([S(425), S(600), S(560), S(660)], radius=S(14), fill=PROP, outline=PROP_EDGE, width=S(2))
-        ctext(d, S(492), S(631), "НА ЭТУ?", F(S(22)), INK)
+        bubble_fit(d, 480, 610, "НА ЭТУ?", 130, size=21, maxw=100)
     if stage >= 3:
-        d.rounded_rectangle([S(425), S(700), S(655), S(790)], radius=S(14), fill=ORANGE, outline=INK, width=S(3))
-        ctext(d, S(540), S(732), "ПОКА НЕ МОЖЕМ", F(S(22)), WHITE)
-        ctext(d, S(540), S(765), "ТОЧНО СКАЗАТЬ", F(S(22)), WHITE)
+        bubble_fit(d, 540, 710, "ПОКА НЕ МОЖЕМ ТОЧНО СКАЗАТЬ", 240, size=21,
+                   fill=ORANGE, edge=INK, color=WHITE, maxw=210)
 
 def msg_nin_content(d):
     phone_panel(d, "НИН")
-    d.rounded_rectangle([S(425), S(430), S(655), S(590)], radius=S(14), fill=PROP, outline=PROP_EDGE, width=S(2))
-    ctext(d, S(540), S(468), "ПО ВЫХОДУ НА РАБОТУ", F(S(20)), INK)
-    ctext(d, S(540), S(500), "ОРИЕНТИРУЮСЬ НА 09:00", F(S(20)), INK)
-    d.rounded_rectangle([S(425), S(630), S(600), S(700)], radius=S(14), fill=PROP, outline=PROP_EDGE, width=S(2))
-    ctext(d, S(512), S(656), "ПОКА НЕ МОГУ", F(S(20)), INK)
-    ctext(d, S(512), S(682), "ТОЧНО СКАЗАТЬ", F(S(20)), INK)
+    bubble_fit(d, 540, 430, "ПО ВЫХОДУ НА РАБОТУ ОРИЕНТИРУЮСЬ НА 09:00", 240, size=20, maxw=210)
+    bubble_fit(d, 520, 600, "ПОКА НЕ МОГУ ТОЧНО СКАЗАТЬ", 200, size=20, maxw=170)
 
 def grechka(d):
     windows(d, "ОФИС")

@@ -66,15 +66,17 @@ def draw_banner(d, part):
     style = part.get("bstyle", "black")
     if style == "red":
         d.rounded_rectangle([S(30), S(84), S(690), S(158)], radius=S(20), fill=ORANGE, outline=INK, width=S(4))
-        ctext(d, S(360), S(122), banner, F(S(34)), WHITE)
+        fnt = fit_font(d, banner, S(600), 34, floor=20)
+        ctext(d, S(360), S(122), banner, fnt, WHITE)
     else:
-        ctext(d, S(360), S(122), banner, F(S(44)), INK)
+        fnt = fit_font(d, banner, S(688), 44, floor=24)
+        ctext(d, S(360), S(122), banner, fnt, INK)
 
 def draw_bubble(d, part):
     bub = part.get("bubble")
     if not bub:
         return
-    fnt = F(S(34))
+    fnt = fit_font(d, bub, S(560), 34, floor=20)
     tw = text_w(d, bub, fnt)
     w = tw + S(80)
     cx = S(360)
@@ -84,13 +86,19 @@ def draw_bubble(d, part):
 
 def draw_subtitle(d, part, phrase_prog):
     text = part["text"]
-    fnt = F(S(32))
-    lines = wrap2(d, text, fnt, S(640))
-    if len(lines) == 1:
-        ctext(d, S(360), S(1122), lines[0], fnt, INK)
-    else:
-        ctext(d, S(360), S(1098), lines[0], fnt, INK)
-        ctext(d, S(360), S(1148), lines[1], fnt, INK)
+    size = 32
+    fnt = F(S(size))
+    lines = wrapn(d, text, fnt, S(660))
+    while len(lines) > 2 and size > 18:
+        size -= 2
+        fnt = F(S(size))
+        lines = wrapn(d, text, fnt, S(660))
+    if len(lines) > 2:  # extremely long: keep last resort 2-line
+        lines = wrap2(d, text, fnt, S(660))
+    lh = S(size + 18)
+    y0 = S(1150) - lh * len(lines) + lh // 2
+    for i, ln in enumerate(lines):
+        ctext(d, S(360), y0 + lh * i, ln, fnt, INK)
     # progress underline
     wmax = 240
     d.rectangle([S(40), S(1230), S(40 + int(wmax * phrase_prog)), S(1237)], fill=ORANGE)
