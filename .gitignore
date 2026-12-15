@@ -30,3 +30,12 @@ office/voice/spd/
 qa_*.jpg
 mg_*.jpg
 sg_*.jpg
+vacation/qa/
+vacation/prev_*.jpg
+vacation/mix.wav
+vacation/timing.json
+vacation/video_only.mp4
+vacation/vacation_nin.mp4
+vacation/voice/spd/
+vacation/__pycache__/
+ref3/
