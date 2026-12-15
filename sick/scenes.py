@@ -1,4 +1,4 @@
-"""Scene dispatcher for sick-leave skit: ref4 framing (scale ~1.0, FLOOR=975).
+"""Scene dispatcher for sick-leave skit: ref4 framing (hero ~388px tall, FLOOR=975).
 Shots: phone (home + boss phone panel), therm, instr, call40, chart, virus, logic,
 write10, fridge, payments, desk, password, bed, sicknote, office, podmena, premia."""
 import chars, set as S_
@@ -6,7 +6,7 @@ from chars import draw_stick
 from art import *
 
 FLOOR = S_.FLOOR
-CSC = 1.04                # hero scale — ref4 framing (hero ~400px tall)
+CSC = 2.03                # hero scale — ref4 framing (hero ~388px: head top ~585, feet 975)
 NIN_X = 195
 
 NIN_KW = dict(badge=True)
@@ -31,7 +31,7 @@ def _boss_in_panel(canvas, d, mouths, x0=395, y0=505, x1=675, y1=975):
     S_.boss_panel(d, x0, y0, x1, y1)
     m = mouths.get("boss", 0)
     draw_stick(canvas, (x0 + x1) // 2, y1 - 20, mouth=m, armL=115.0, armR=10.0,
-               d=d, scale=0.92, **BOSS_KW)
+               d=d, scale=1.49, **BOSS_KW)
 
 def draw(canvas, d, part, mouths, arms, tick=0):
     shot = part["shot"]
