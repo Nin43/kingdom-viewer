@@ -1,0 +1,281 @@
+{
+ "nin_bust_neutral": {
+  "w": 720,
+  "h": 1040,
+  "hx": 360,
+  "hy": 330,
+  "R": 185,
+  "mouth_y": 437.3,
+  "eye_y": 339.25
+ },
+ "nin_bust_smile": {
+  "w": 720,
+  "h": 1040,
+  "hx": 360,
+  "hy": 330,
+  "R": 185,
+  "mouth_y": 437.3,
+  "eye_y": 339.25
+ },
+ "nin_bust_shock": {
+  "w": 720,
+  "h": 1040,
+  "hx": 360,
+  "hy": 330,
+  "R": 185,
+  "mouth_y": 437.3,
+  "eye_y": 339.25
+ },
+ "nin_bust_love": {
+  "w": 720,
+  "h": 1040,
+  "hx": 360,
+  "hy": 330,
+  "R": 185,
+  "mouth_y": 437.3,
+  "eye_y": 339.25
+ },
+ "nin_closeup_neutral": {
+  "w": 760,
+  "h": 820,
+  "hx": 380,
+  "hy": 320,
+  "R": 230,
+  "mouth_y": 453.4,
+  "eye_y": 331.5
+ },
+ "nin_closeup_smile": {
+  "w": 760,
+  "h": 820,
+  "hx": 380,
+  "hy": 320,
+  "R": 230,
+  "mouth_y": 453.4,
+  "eye_y": 331.5
+ },
+ "nin_closeup_shock": {
+  "w": 760,
+  "h": 820,
+  "hx": 380,
+  "hy": 320,
+  "R": 230,
+  "mouth_y": 453.4,
+  "eye_y": 331.5
+ },
+ "nin_closeup_love": {
+  "w": 760,
+  "h": 820,
+  "hx": 380,
+  "hy": 320,
+  "R": 230,
+  "mouth_y": 453.4,
+  "eye_y": 331.5
+ },
+ "nin_stand_smile": {
+  "w": 720,
+  "h": 1180,
+  "hx": 360,
+  "hy": 275,
+  "R": 128,
+  "mouth_y": 349.24,
+  "eye_y": 281.4
+ },
+ "nin_stand_neutral": {
+  "w": 720,
+  "h": 1180,
+  "hx": 360,
+  "hy": 275,
+  "R": 128,
+  "mouth_y": 349.24,
+  "eye_y": 281.4
+ },
+ "lika_bust_neutral": {
+  "w": 720,
+  "h": 1040,
+  "hx": 360,
+  "hy": 330,
+  "R": 185,
+  "mouth_y": 437.3,
+  "eye_y": 339.25
+ },
+ "lika_bust_blush": {
+  "w": 720,
+  "h": 1040,
+  "hx": 360,
+  "hy": 330,
+  "R": 185,
+  "mouth_y": 437.3,
+  "eye_y": 339.25
+ },
+ "lika_bust_sad": {
+  "w": 720,
+  "h": 1040,
+  "hx": 360,
+  "hy": 330,
+  "R": 185,
+  "mouth_y": 437.3,
+  "eye_y": 339.25
+ },
+ "lika_closeup_neutral": {
+  "w": 760,
+  "h": 820,
+  "hx": 380,
+  "hy": 320,
+  "R": 230,
+  "mouth_y": 453.4,
+  "eye_y": 331.5
+ },
+ "lika_closeup_angry": {
+  "w": 760,
+  "h": 820,
+  "hx": 380,
+  "hy": 320,
+  "R": 230,
+  "mouth_y": 453.4,
+  "eye_y": 331.5
+ },
+ "lika_closeup_blush": {
+  "w": 760,
+  "h": 820,
+  "hx": 380,
+  "hy": 320,
+  "R": 230,
+  "mouth_y": 453.4,
+  "eye_y": 331.5
+ },
+ "lika_closeup_sad": {
+  "w": 760,
+  "h": 820,
+  "hx": 380,
+  "hy": 320,
+  "R": 230,
+  "mouth_y": 453.4,
+  "eye_y": 331.5
+ },
+ "lika_closeup_happy": {
+  "w": 760,
+  "h": 820,
+  "hx": 380,
+  "hy": 320,
+  "R": 230,
+  "mouth_y": 453.4,
+  "eye_y": 331.5
+ },
+ "lika_closeup_shock": {
+  "w": 760,
+  "h": 820,
+  "hx": 380,
+  "hy": 320,
+  "R": 230,
+  "mouth_y": 453.4,
+  "eye_y": 331.5
+ },
+ "lika_stand_neutral": {
+  "w": 720,
+  "h": 1180,
+  "hx": 360,
+  "hy": 275,
+  "R": 128,
+  "mouth_y": 349.24,
+  "eye_y": 281.4
+ },
+ "lika_stand_angry": {
+  "w": 720,
+  "h": 1180,
+  "hx": 360,
+  "hy": 275,
+  "R": 128,
+  "mouth_y": 349.24,
+  "eye_y": 281.4
+ },
+ "orange_closeup_smile": {
+  "w": 760,
+  "h": 820,
+  "hx": 380,
+  "hy": 320,
+  "R": 230,
+  "mouth_y": 453.4,
+  "eye_y": 331.5
+ },
+ "orange_closeup_shock": {
+  "w": 760,
+  "h": 820,
+  "hx": 380,
+  "hy": 320,
+  "R": 230,
+  "mouth_y": 453.4,
+  "eye_y": 331.5
+ },
+ "orange_closeup_sad": {
+  "w": 760,
+  "h": 820,
+  "hx": 380,
+  "hy": 320,
+  "R": 230,
+  "mouth_y": 453.4,
+  "eye_y": 331.5
+ },
+ "orange_stand_smile": {
+  "w": 720,
+  "h": 1180,
+  "hx": 360,
+  "hy": 275,
+  "R": 128,
+  "mouth_y": 349.24,
+  "eye_y": 281.4
+ },
+ "orange_wave_smile": {
+  "w": 760,
+  "h": 1180,
+  "hx": 380,
+  "hy": 275,
+  "R": 128,
+  "mouth_y": 349.24,
+  "eye_y": 281.4
+ },
+ "silver_closeup_smug": {
+  "w": 760,
+  "h": 820,
+  "hx": 380,
+  "hy": 320,
+  "R": 230,
+  "mouth_y": 453.4,
+  "eye_y": 331.5
+ },
+ "silver_closeup_smile": {
+  "w": 760,
+  "h": 820,
+  "hx": 380,
+  "hy": 320,
+  "R": 230,
+  "mouth_y": 453.4,
+  "eye_y": 331.5
+ },
+ "silver_closeup_love": {
+  "w": 760,
+  "h": 820,
+  "hx": 380,
+  "hy": 320,
+  "R": 230,
+  "mouth_y": 453.4,
+  "eye_y": 331.5
+ },
+ "silver_bust_smug": {
+  "w": 720,
+  "h": 1040,
+  "hx": 360,
+  "hy": 330,
+  "R": 185,
+  "mouth_y": 437.3,
+  "eye_y": 339.25
+ },
+ "silver_stand_smile": {
+  "w": 720,
+  "h": 1180,
+  "hx": 360,
+  "hy": 275,
+  "R": 128,
+  "mouth_y": 349.24,
+  "eye_y": 281.4
+ }
+}
