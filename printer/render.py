@@ -43,7 +43,12 @@ def mouth_states(phrase, lt, part):
         env = phrase["env"]
         i = min(len(env) - 1, max(0, int(lt * FPS)))
         e = env[i]
-        st = 0 if e < 0.05 else (2 if e < 0.16 else (3 if e < 0.40 else 4))
+        if e < 0.05:
+            st = 0
+        else:
+            lvl = 2 if e < 0.16 else (3 if e < 0.40 else 4)
+            # pulse at ~6Hz so the mouth visibly flaps even in steady-volume speech
+            st = lvl if (i // 2) % 2 == 0 else max(1, lvl - 1)
         res[spk] = st
     return res
 
