@@ -48,3 +48,12 @@ sick/video_only.mp4
 sick/sick_nin.mp4
 sick/voice/spd/
 sick/__pycache__/
+ref5/
+goose/qa/
+goose/prev_*.jpg
+goose/mix.wav
+goose/timing.json
+goose/video_only.mp4
+goose/goose_nin.mp4
+goose/voice/spd/
+goose/__pycache__/
