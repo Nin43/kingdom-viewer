@@ -1,128 +1,580 @@
-{"fps": 24, "phrases": [
- {"id": "k01", "file": "voice/k01.wav",
-  "say": "Нин, мастер придёт принтер чинить, пять тысяч ему отдашь. Хорошо. И посмотри, как он делает. Следующий раз сам починишь.",
-  "parts": [
-   {"nsent": 1, "text": "Нин, мастер придёт принтер чинить, пять тысяч ему отдашь.", "spk": "boss", "shot": "office_printer",
-    "banner": "МАСТЕРУ — 5 000 ₽", "bstyle": "red", "gest": {"boss_r": 45}},
-   {"nsent": 1, "text": "Хорошо.", "spk": "nin", "shot": "office_printer",
-    "banner": "ХОРОШО", "bstyle": "black", "gest": {}},
-   {"nsent": 1, "text": "И посмотри, как он делает.", "spk": "boss", "shot": "office_printer",
-    "banner": "ПОСМОТРИ, КАК ДЕЛАЕТ", "bstyle": "black", "gest": {"boss_r": 45}},
-   {"nsent": 1, "text": "Следующий раз сам починишь.", "spk": "boss", "shot": "office_printer",
-    "banner": "САМ ПОЧИНИШЬ", "bstyle": "black", "gest": {"boss_r": 75}}]},
- {"id": "k02", "file": "voice/k02.wav",
-  "say": "А пять тысяч тогда мне отдадите? За что? За то же самое, за. Да там два винта подкрутить.",
-  "parts": [
-   {"nsent": 1, "text": "А пять тысяч тогда мне отдадите?", "spk": "nin", "shot": "office_printer",
-    "banner": "А ПЯТЬ ТЫСЯЧ — МНЕ?", "bstyle": "black", "gest": {"nin_r": 60}},
-   {"nsent": 1, "text": "За что?", "spk": "boss", "shot": "office_printer",
-    "banner": "ЗА ЧТО?", "bstyle": "red", "gest": {"boss_r": 40}},
-   {"nsent": 1, "text": "За то же самое, за.", "spk": "nin", "shot": "office_printer",
-    "banner": "ЗА ТО ЖЕ САМОЕ", "bstyle": "black", "gest": {"nin_r": 60}},
-   {"nsent": 1, "text": "Да там два винта подкрутить.", "spk": "boss", "shot": "bolts",
-    "banner": "ТАМ ДВА ВИНТА!", "bstyle": "red", "gest": {"boss_r": 55}}]},
- {"id": "k03", "file": "voice/k03.wav",
-  "say": "Отлично. Ему за два винта пять тысяч. Мне за два винта — возможность посмотреть на два винта. Тебе самому разве не интересно?",
-  "parts": [
-   {"nsent": 1, "text": "Отлично.", "spk": "boss", "shot": "office_printer",
-    "banner": "ОТЛИЧНО", "bstyle": "black", "gest": {}},
-   {"nsent": 1, "text": "Ему за два винта пять тысяч.", "spk": "boss", "shot": "office_printer",
-    "banner": "ЕМУ: 2 ВИНТА — 5 000 ₽", "bstyle": "black", "pill": "5 000 ₽", "gest": {"boss_r": 45}},
-   {"nsent": 1, "text": "Мне за два винта — возможность посмотреть на два винта.", "spk": "nin", "shot": "office_printer",
-    "banner": "МНЕ: ПОСМОТРЕТЬ НА ВИНТЫ", "bstyle": "black", "gest": {"nin_r": 35}},
-   {"nsent": 1, "text": "Тебе самому разве не интересно?", "spk": "boss", "shot": "office_printer",
-    "banner": "САМОМУ НЕ ИНТЕРЕСНО?", "bstyle": "black", "gest": {"boss_r": 60}}]},
- {"id": "k04", "file": "voice/k04.wav",
-  "say": "Мне интересно разобраться, почему деньги заканчиваются ровно передо мной. Нин, ты всё время делаешь только то, что входит в твои обязанности. Это же твоя работа.",
-  "parts": [
-   {"nsent": 1, "text": "Мне интересно разобраться, почему деньги заканчиваются ровно передо мной.", "spk": "nin", "shot": "office_printer",
-    "banner": "ДЕНЬГИ ЗАКАНЧИВАЮТСЯ НА НИНЕ", "bstyle": "black", "pill": "0 ₽", "gest": {"nin_r": 50}},
-   {"nsent": 1, "text": "Нин, ты всё время делаешь только то, что входит в твои обязанности.", "spk": "boss", "shot": "office_printer",
-    "banner": "ТОЛЬКО СВОИ ОБЯЗАННОСТИ", "bstyle": "black", "gest": {"boss_r": 50}},
-   {"nsent": 1, "text": "Это же твоя работа.", "spk": "boss", "shot": "office_printer",
-    "banner": "ЭТО ЖЕ ТВОЯ РАБОТА", "bstyle": "black", "gest": {"boss_r": 65}}]},
- {"id": "k05", "file": "voice/k05.wav",
-  "say": "Вот. Поймали. Прямо на рабочем месте выполнял работу. Я жду от сотрудников большего. А сотрудники от зарплаты?",
-  "parts": [
-   {"nsent": 2, "text": "Вот. Поймали.", "spk": "boss", "shot": "office_printer",
-    "banner": "ПОЙМАЛИ!", "bstyle": "red", "gest": {"boss_r": 80}},
-   {"nsent": 1, "text": "Прямо на рабочем месте выполнял работу.", "spk": "boss", "shot": "desk_nin",
-    "banner": "НА РАБОТЕ ДЕЛАЛ РАБОТУ", "bstyle": "black", "gest": {}},
-   {"nsent": 1, "text": "Я жду от сотрудников большего.", "spk": "boss", "shot": "office_printer",
-    "banner": "ЖДУ БОЛЬШЕГО!", "bstyle": "red", "gest": {"boss_r": 70}},
-   {"nsent": 1, "text": "А сотрудники от зарплаты?", "spk": "nin", "shot": "office_printer",
-    "banner": "А МЫ — ЗАРПЛАТЫ", "bstyle": "black", "gest": {"nin_r": 55}}]},
- {"id": "k06", "file": "voice/k06.wav",
-  "say": "Почему-то расти должны только обязанности. Не всё деньгами измеряется. Можно иногда просто помочь компании. Можно. Давайте проверим, как это работает.",
-  "parts": [
-   {"nsent": 1, "text": "Почему-то расти должны только обязанности.", "spk": "boss", "shot": "chart",
-    "banner": "РАСТУТ ТОЛЬКО ОБЯЗАННОСТИ", "bstyle": "black", "gest": {}},
-   {"nsent": 1, "text": "Не всё деньгами измеряется.", "spk": "boss", "shot": "office_printer",
-    "banner": "НЕ ВСЁ ИЗМЕРЯЕТСЯ ДЕНЬГАМИ", "bstyle": "black", "gest": {"boss_r": 45}},
-   {"nsent": 1, "text": "Можно иногда просто помочь компании.", "spk": "boss", "shot": "office_printer",
-    "banner": "ПРОСТО ПОМОГИ КОМПАНИИ", "bstyle": "black", "gest": {"boss_r": 60}},
-   {"nsent": 2, "text": "Можно. Давайте проверим, как это работает.", "spk": "nin", "shot": "office_printer",
-    "banner": "ДАВАЙТЕ ПРОВЕРИМ", "bstyle": "red", "gest": {"nin_r": 65}}]},
- {"id": "k07", "file": "voice/k07.wav",
-  "say": "Вы машину в сервис пригнали. Потом попросили ещё тормоза сделать. Что надо? А чего? Машина же уже там. Инструменты достали.",
-  "parts": [
-   {"nsent": 1, "text": "Вы машину в сервис пригнали.", "spk": "nin", "shot": "autoservice",
-    "banner": "В СЕРВИС ЗА МАСЛОМ", "bstyle": "black", "gest": {}},
-   {"nsent": 1, "text": "Потом попросили ещё тормоза сделать.", "spk": "nin", "shot": "autoservice",
-    "banner": "И ЕЩЁ ТОРМОЗА", "bstyle": "black", "brake": true, "gest": {}},
-   {"nsent": 1, "text": "Что надо?", "spk": "none", "shot": "autoservice",
-    "banner": "ЧТО НАДО?", "bstyle": "red", "gest": {}},
-   {"nsent": 2, "text": "А чего? Машина же уже там.", "spk": "nin", "shot": "autoservice",
-    "banner": "МАШИНА ЖЕ УЖЕ ТАМ", "bstyle": "black", "gest": {}},
-   {"nsent": 1, "text": "Инструменты достали.", "spk": "nin", "shot": "autoservice",
-    "banner": "ИНСТРУМЕНТЫ ДОСТАЛИ", "bstyle": "black", "tools": true, "wrench": true, "gest": {}}]},
- {"id": "k08", "file": "voice/k08.wav",
-  "say": "Им самим не интересно? Это другая работа. Уже теплее. Пиццу заказали. Попросили двойной сыр. Что надо? Доплатить.",
-  "parts": [
-   {"nsent": 1, "text": "Им самим не интересно?", "spk": "nin", "shot": "autoservice",
-    "banner": "ИМ САМИМ НЕ ИНТЕРЕСНО?", "bstyle": "black", "tools": true, "gest": {}},
-   {"nsent": 1, "text": "Это другая работа.", "spk": "boss", "shot": "office_printer",
-    "banner": "ЭТО ДРУГАЯ РАБОТА", "bstyle": "red", "gest": {"boss_r": 50}},
-   {"nsent": 1, "text": "Уже теплее.", "spk": "nin", "shot": "office_printer",
-    "banner": "УЖЕ ТЕПЛЕЕ", "bstyle": "black", "gest": {"nin_r": 40}},
-   {"nsent": 2, "text": "Пиццу заказали. Попросили двойной сыр.", "spk": "nin", "shot": "pizzeria",
-    "banner": "ПИЦЦА + ДВОЙНОЙ СЫР", "bstyle": "black", "gest": {"nin_r": 55}},
-   {"nsent": 1, "text": "Что надо?", "spk": "none", "shot": "pizzeria",
-    "banner": "ЧТО НАДО?", "bstyle": "red", "gest": {}},
-   {"nsent": 1, "text": "Доплатить.", "spk": "nin", "shot": "pizzeria",
-    "banner": "ДОПЛАТИТЬ", "bstyle": "red", "gest": {"nin_r": 45}}]},
- {"id": "k09", "file": "voice/k09.wav",
-  "say": "Хотя там просто сверху посыпать. Нин... Последний вопрос. Пришли на стрижку. А потом решили ещё воском волосы из носа выдрать. Тоже доплатить.",
-  "parts": [
-   {"nsent": 1, "text": "Хотя там просто сверху посыпать.", "spk": "nin", "shot": "pizzeria",
-    "banner": "ПРОСТО СВЕРХУ ПОСЫПАТЬ", "bstyle": "black", "gest": {"nin_r": 60}},
-   {"nsent": 1, "text": "Нин...", "spk": "boss", "shot": "office_printer",
-    "banner": "НИН...", "bstyle": "red", "gest": {"boss_r": 30}},
-   {"nsent": 2, "text": "Последний вопрос. Пришли на стрижку.", "spk": "nin", "shot": "barbershop",
-    "banner": "ПРИШЛИ НА СТРИЖКУ", "bstyle": "black", "gest": {"nin_r": 50}},
-   {"nsent": 1, "text": "А потом решили ещё воском волосы из носа выдрать.", "spk": "nin", "shot": "barbershop",
-    "banner": "А ЕЩЁ ВОЛОСЫ ИЗ НОСА", "bstyle": "black", "gest": {"nin_r": 65}},
-   {"nsent": 1, "text": "Тоже доплатить.", "spk": "none", "shot": "barbershop",
-    "banner": "ТОЖЕ ДОПЛАТИТЬ", "bstyle": "red", "gest": {}}]},
- {"id": "k10", "file": "voice/k10.wav",
-  "say": "Только я такого не делаю. А я принтеры не ремонтирую. Но меня вы уже записали. То есть за каждую дополнительную задачу теперь доплачивать? Вы только что три раза ответили. В сервисе понимаете, в пиццерии понимаете, даже нос у вас на платном обслуживании. А я почему безлимитный? Ладно, отдай мастеру деньги, сам. А я пока своими обязанностями займусь. Опять этот минимум выполнять.",
-  "parts": [
-   {"nsent": 1, "text": "Только я такого не делаю.", "spk": "boss", "shot": "office_printer",
-    "banner": "Я ТАКОГО НЕ ДЕЛАЮ", "bstyle": "black", "gest": {"boss_r": 40}},
-   {"nsent": 1, "text": "А я принтеры не ремонтирую.", "spk": "nin", "shot": "office_printer",
-    "banner": "А Я ПРИНТЕРЫ НЕ ЧИНЮ", "bstyle": "black", "gest": {"nin_r": 60}},
-   {"nsent": 1, "text": "Но меня вы уже записали.", "spk": "boss", "shot": "office_printer",
-    "banner": "НО МЕНЯ УЖЕ ЗАПИСАЛИ", "bstyle": "black", "gest": {"boss_r": 35}},
-   {"nsent": 1, "text": "То есть за каждую дополнительную задачу теперь доплачивать?", "spk": "nin", "shot": "office_printer",
-    "banner": "ЗА КАЖДУЮ ЗАДАЧУ ДОПЛАЧИВАТЬ?", "bstyle": "red", "gest": {"nin_r": 55}},
-   {"nsent": 1, "text": "Вы только что три раза ответили.", "spk": "nin", "shot": "chart_table",
-    "banner": "ВЫ ТРИ РАЗА ОТВЕТИЛИ", "bstyle": "black", "gest": {}},
-   {"nsent": 1, "text": "В сервисе понимаете, в пиццерии понимаете, даже нос у вас на платном обслуживании.", "spk": "nin", "shot": "office_printer",
-    "banner": "ДАЖЕ НОС — ЗА ДЕНЬГИ", "bstyle": "black", "gest": {"nin_r": 70}},
-   {"nsent": 1, "text": "А я почему безлимитный?", "spk": "nin", "shot": "office_printer",
-    "banner": "А Я ПОЧЕМУ БЕЗЛИМИТНЫЙ?", "bstyle": "red", "pill": "0 ₽", "gest": {"nin_r": 75}},
-   {"nsent": 1, "text": "Ладно, отдай мастеру деньги, сам.", "spk": "boss", "shot": "master_office",
-    "banner": "ПУСТЬ МАСТЕР ДЕЛАЕТ", "bstyle": "black", "gest": {}},
-   {"nsent": 2, "text": "А я пока своими обязанностями займусь. Опять этот минимум выполнять.", "spk": "boss", "shot": "desk_min",
-    "banner": "ОПЯТЬ ЭТОТ МИНИМУМ", "bstyle": "black", "gest": {}}]}
-]}
+{
+ "fps": 24,
+ "phrases": [
+  {
+   "id": "k01",
+   "file": "voice/k01.wav",
+   "say": "Нин, мастер придёт принтер чинить, пять тысяч ему отдашь. Хорошо. И посмотри, как он делает. Следующий раз сам починишь.",
+   "parts": [
+    {
+     "nsent": 1,
+     "text": "Нин, мастер придёт принтер чинить, пять тысяч ему отдашь.",
+     "spk": "boss",
+     "shot": "office_printer",
+     "banner": "МАСТЕРУ — 5 000 ₽",
+     "bstyle": "red",
+     "gest": {
+      "boss_r": 45
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "Хорошо.",
+     "spk": "nin",
+     "shot": "office_printer",
+     "banner": "ХОРОШО",
+     "bstyle": "black",
+     "gest": {}
+    },
+    {
+     "nsent": 1,
+     "text": "И посмотри, как он делает.",
+     "spk": "boss",
+     "shot": "office_printer",
+     "banner": "ПОСМОТРИ, КАК ДЕЛАЕТ",
+     "bstyle": "black",
+     "gest": {
+      "boss_r": 45
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "Следующий раз сам починишь.",
+     "spk": "boss",
+     "shot": "office_printer",
+     "banner": "САМ ПОЧИНИШЬ",
+     "bstyle": "black",
+     "gest": {
+      "boss_r": 75
+     }
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "file": "voice/k02.wav",
+   "say": "А пять тысяч тогда мне отдадите? За что? За то же самое, за. Да там два винта подкрутить.",
+   "parts": [
+    {
+     "nsent": 1,
+     "text": "А пять тысяч тогда мне отдадите?",
+     "spk": "nin",
+     "shot": "office_printer",
+     "banner": "А ПЯТЬ ТЫСЯЧ — МНЕ?",
+     "bstyle": "black",
+     "gest": {
+      "nin_r": 60
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "За что?",
+     "spk": "boss",
+     "shot": "office_printer",
+     "banner": "ЗА ЧТО?",
+     "bstyle": "red",
+     "gest": {
+      "boss_r": 40
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "За то же самое, за.",
+     "spk": "nin",
+     "shot": "office_printer",
+     "banner": "ЗА ТО ЖЕ САМОЕ",
+     "bstyle": "black",
+     "gest": {
+      "nin_r": 60
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "Да там два винта подкрутить.",
+     "spk": "boss",
+     "shot": "bolts",
+     "banner": "ТАМ ДВА ВИНТА!",
+     "bstyle": "red",
+     "gest": {
+      "boss_r": 55
+     }
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "file": "voice/k03.wav",
+   "say": "Отлично. Ему за два винта пять тысяч. Мне за два винта — возможность посмотреть на два винта. Тебе самому разве не интересно?",
+   "parts": [
+    {
+     "nsent": 1,
+     "text": "Отлично.",
+     "spk": "nin",
+     "shot": "office_printer",
+     "banner": "ОТЛИЧНО",
+     "bstyle": "black",
+     "gest": {}
+    },
+    {
+     "nsent": 1,
+     "text": "Ему за два винта пять тысяч.",
+     "spk": "nin",
+     "shot": "office_printer",
+     "banner": "ЕМУ: 2 ВИНТА — 5 000 ₽",
+     "bstyle": "black",
+     "pill": "5 000 ₽",
+     "gest": {
+      "boss_r": 45
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "Мне за два винта — возможность посмотреть на два винта.",
+     "spk": "nin",
+     "shot": "office_printer",
+     "banner": "МНЕ: ПОСМОТРЕТЬ НА ВИНТЫ",
+     "bstyle": "black",
+     "gest": {
+      "nin_r": 35
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "Тебе самому разве не интересно?",
+     "spk": "boss",
+     "shot": "office_printer",
+     "banner": "САМОМУ НЕ ИНТЕРЕСНО?",
+     "bstyle": "black",
+     "gest": {
+      "boss_r": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "file": "voice/k04.wav",
+   "say": "Мне интересно разобраться, почему деньги заканчиваются ровно передо мной. Нин, ты всё время делаешь только то, что входит в твои обязанности. Это же твоя работа.",
+   "parts": [
+    {
+     "nsent": 1,
+     "text": "Мне интересно разобраться, почему деньги заканчиваются ровно передо мной.",
+     "spk": "nin",
+     "shot": "office_printer",
+     "banner": "ДЕНЬГИ ЗАКАНЧИВАЮТСЯ НА НИНЕ",
+     "bstyle": "black",
+     "pill": "0 ₽",
+     "gest": {
+      "nin_r": 50
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "Нин, ты всё время делаешь только то, что входит в твои обязанности.",
+     "spk": "boss",
+     "shot": "office_printer",
+     "banner": "ТОЛЬКО СВОИ ОБЯЗАННОСТИ",
+     "bstyle": "black",
+     "gest": {
+      "boss_r": 50
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "Это же твоя работа.",
+     "spk": "boss",
+     "shot": "office_printer",
+     "banner": "ЭТО ЖЕ ТВОЯ РАБОТА",
+     "bstyle": "black",
+     "gest": {
+      "boss_r": 65
+     }
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "file": "voice/k05.wav",
+   "say": "Вот. Поймали. Прямо на рабочем месте выполнял работу. Я жду от сотрудников большего. А сотрудники от зарплаты?",
+   "parts": [
+    {
+     "nsent": 2,
+     "text": "Вот. Поймали.",
+     "spk": "boss",
+     "shot": "office_printer",
+     "banner": "ПОЙМАЛИ!",
+     "bstyle": "red",
+     "gest": {
+      "boss_r": 80
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "Прямо на рабочем месте выполнял работу.",
+     "spk": "boss",
+     "shot": "desk_nin",
+     "banner": "НА РАБОТЕ ДЕЛАЛ РАБОТУ",
+     "bstyle": "black",
+     "gest": {}
+    },
+    {
+     "nsent": 1,
+     "text": "Я жду от сотрудников большего.",
+     "spk": "boss",
+     "shot": "office_printer",
+     "banner": "ЖДУ БОЛЬШЕГО!",
+     "bstyle": "red",
+     "gest": {
+      "boss_r": 70
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "А сотрудники от зарплаты?",
+     "spk": "nin",
+     "shot": "office_printer",
+     "banner": "А МЫ — ЗАРПЛАТЫ",
+     "bstyle": "black",
+     "gest": {
+      "nin_r": 55
+     }
+    }
+   ]
+  },
+  {
+   "id": "k06",
+   "file": "voice/k06.wav",
+   "say": "Почему-то расти должны только обязанности. Не всё деньгами измеряется. Можно иногда просто помочь компании. Можно. Давайте проверим, как это работает.",
+   "parts": [
+    {
+     "nsent": 1,
+     "text": "Почему-то расти должны только обязанности.",
+     "spk": "boss",
+     "shot": "chart",
+     "banner": "РАСТУТ ТОЛЬКО ОБЯЗАННОСТИ",
+     "bstyle": "black",
+     "gest": {}
+    },
+    {
+     "nsent": 1,
+     "text": "Не всё деньгами измеряется.",
+     "spk": "boss",
+     "shot": "office_printer",
+     "banner": "НЕ ВСЁ ИЗМЕРЯЕТСЯ ДЕНЬГАМИ",
+     "bstyle": "black",
+     "gest": {
+      "boss_r": 45
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "Можно иногда просто помочь компании.",
+     "spk": "boss",
+     "shot": "office_printer",
+     "banner": "ПРОСТО ПОМОГИ КОМПАНИИ",
+     "bstyle": "black",
+     "gest": {
+      "boss_r": 60
+     }
+    },
+    {
+     "nsent": 2,
+     "text": "Можно. Давайте проверим, как это работает.",
+     "spk": "nin",
+     "shot": "office_printer",
+     "banner": "ДАВАЙТЕ ПРОВЕРИМ",
+     "bstyle": "red",
+     "gest": {
+      "nin_r": 65
+     }
+    }
+   ]
+  },
+  {
+   "id": "k07",
+   "file": "voice/k07.wav",
+   "say": "Вы машину в сервис пригнали. Потом попросили ещё тормоза сделать. Что надо? А чего? Машина же уже там. Инструменты достали.",
+   "parts": [
+    {
+     "nsent": 1,
+     "text": "Вы машину в сервис пригнали.",
+     "spk": "nin",
+     "shot": "autoservice",
+     "banner": "В СЕРВИС ЗА МАСЛОМ",
+     "bstyle": "black",
+     "gest": {}
+    },
+    {
+     "nsent": 1,
+     "text": "Потом попросили ещё тормоза сделать.",
+     "spk": "nin",
+     "shot": "autoservice",
+     "banner": "И ЕЩЁ ТОРМОЗА",
+     "bstyle": "black",
+     "brake": true,
+     "gest": {}
+    },
+    {
+     "nsent": 1,
+     "text": "Что надо?",
+     "spk": "nin",
+     "shot": "autoservice",
+     "banner": "ЧТО НАДО?",
+     "bstyle": "red",
+     "gest": {}
+    },
+    {
+     "nsent": 2,
+     "text": "А чего? Машина же уже там.",
+     "spk": "nin",
+     "shot": "autoservice",
+     "banner": "МАШИНА ЖЕ УЖЕ ТАМ",
+     "bstyle": "black",
+     "gest": {}
+    },
+    {
+     "nsent": 1,
+     "text": "Инструменты достали.",
+     "spk": "nin",
+     "shot": "autoservice",
+     "banner": "ИНСТРУМЕНТЫ ДОСТАЛИ",
+     "bstyle": "black",
+     "tools": true,
+     "wrench": true,
+     "gest": {}
+    }
+   ]
+  },
+  {
+   "id": "k08",
+   "file": "voice/k08.wav",
+   "say": "Им самим не интересно? Это другая работа. Уже теплее. Пиццу заказали. Попросили двойной сыр. Что надо? Доплатить.",
+   "parts": [
+    {
+     "nsent": 1,
+     "text": "Им самим не интересно?",
+     "spk": "nin",
+     "shot": "autoservice",
+     "banner": "ИМ САМИМ НЕ ИНТЕРЕСНО?",
+     "bstyle": "black",
+     "tools": true,
+     "gest": {}
+    },
+    {
+     "nsent": 1,
+     "text": "Это другая работа.",
+     "spk": "boss",
+     "shot": "office_printer",
+     "banner": "ЭТО ДРУГАЯ РАБОТА",
+     "bstyle": "red",
+     "gest": {
+      "boss_r": 50
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "Уже теплее.",
+     "spk": "nin",
+     "shot": "office_printer",
+     "banner": "УЖЕ ТЕПЛЕЕ",
+     "bstyle": "black",
+     "gest": {
+      "nin_r": 40
+     }
+    },
+    {
+     "nsent": 2,
+     "text": "Пиццу заказали. Попросили двойной сыр.",
+     "spk": "nin",
+     "shot": "pizzeria",
+     "banner": "ПИЦЦА + ДВОЙНОЙ СЫР",
+     "bstyle": "black",
+     "gest": {
+      "nin_r": 55
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "Что надо?",
+     "spk": "nin",
+     "shot": "pizzeria",
+     "banner": "ЧТО НАДО?",
+     "bstyle": "red",
+     "gest": {}
+    },
+    {
+     "nsent": 1,
+     "text": "Доплатить.",
+     "spk": "nin",
+     "shot": "pizzeria",
+     "banner": "ДОПЛАТИТЬ",
+     "bstyle": "red",
+     "gest": {
+      "nin_r": 45
+     }
+    }
+   ]
+  },
+  {
+   "id": "k09",
+   "file": "voice/k09.wav",
+   "say": "Хотя там просто сверху посыпать. Нин... Последний вопрос. Пришли на стрижку. А потом решили ещё воском волосы из носа выдрать. Тоже доплатить.",
+   "parts": [
+    {
+     "nsent": 1,
+     "text": "Хотя там просто сверху посыпать.",
+     "spk": "nin",
+     "shot": "pizzeria",
+     "banner": "ПРОСТО СВЕРХУ ПОСЫПАТЬ",
+     "bstyle": "black",
+     "gest": {
+      "nin_r": 60
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "Нин...",
+     "spk": "boss",
+     "shot": "office_printer",
+     "banner": "НИН...",
+     "bstyle": "red",
+     "gest": {
+      "boss_r": 30
+     }
+    },
+    {
+     "nsent": 2,
+     "text": "Последний вопрос. Пришли на стрижку.",
+     "spk": "nin",
+     "shot": "barbershop",
+     "banner": "ПРИШЛИ НА СТРИЖКУ",
+     "bstyle": "black",
+     "gest": {
+      "nin_r": 50
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "А потом решили ещё воском волосы из носа выдрать.",
+     "spk": "nin",
+     "shot": "barbershop",
+     "banner": "А ЕЩЁ ВОЛОСЫ ИЗ НОСА",
+     "bstyle": "black",
+     "gest": {
+      "nin_r": 65
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "Тоже доплатить.",
+     "spk": "nin",
+     "shot": "barbershop",
+     "banner": "ТОЖЕ ДОПЛАТИТЬ",
+     "bstyle": "red",
+     "gest": {}
+    }
+   ]
+  },
+  {
+   "id": "k10",
+   "file": "voice/k10.wav",
+   "say": "Только я такого не делаю. А я принтеры не ремонтирую. Но меня вы уже записали. То есть за каждую дополнительную задачу теперь доплачивать? Вы только что три раза ответили. В сервисе понимаете, в пиццерии понимаете, даже нос у вас на платном обслуживании. А я почему безлимитный? Ладно, отдай мастеру деньги, сам. А я пока своими обязанностями займусь. Опять этот минимум выполнять.",
+   "parts": [
+    {
+     "nsent": 1,
+     "text": "Только я такого не делаю.",
+     "spk": "boss",
+     "shot": "office_printer",
+     "banner": "Я ТАКОГО НЕ ДЕЛАЮ",
+     "bstyle": "black",
+     "gest": {
+      "boss_r": 40
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "А я принтеры не ремонтирую.",
+     "spk": "nin",
+     "shot": "office_printer",
+     "banner": "А Я ПРИНТЕРЫ НЕ ЧИНЮ",
+     "bstyle": "black",
+     "gest": {
+      "nin_r": 60
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "Но меня вы уже записали.",
+     "spk": "boss",
+     "shot": "office_printer",
+     "banner": "НО МЕНЯ УЖЕ ЗАПИСАЛИ",
+     "bstyle": "black",
+     "gest": {
+      "boss_r": 35
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "То есть за каждую дополнительную задачу теперь доплачивать?",
+     "spk": "nin",
+     "shot": "office_printer",
+     "banner": "ЗА КАЖДУЮ ЗАДАЧУ ДОПЛАЧИВАТЬ?",
+     "bstyle": "red",
+     "gest": {
+      "nin_r": 55
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "Вы только что три раза ответили.",
+     "spk": "nin",
+     "shot": "chart_table",
+     "banner": "ВЫ ТРИ РАЗА ОТВЕТИЛИ",
+     "bstyle": "black",
+     "gest": {}
+    },
+    {
+     "nsent": 1,
+     "text": "В сервисе понимаете, в пиццерии понимаете, даже нос у вас на платном обслуживании.",
+     "spk": "nin",
+     "shot": "office_printer",
+     "banner": "ДАЖЕ НОС — ЗА ДЕНЬГИ",
+     "bstyle": "black",
+     "gest": {
+      "nin_r": 70
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "А я почему безлимитный?",
+     "spk": "nin",
+     "shot": "office_printer",
+     "banner": "А Я ПОЧЕМУ БЕЗЛИМИТНЫЙ?",
+     "bstyle": "red",
+     "pill": "0 ₽",
+     "gest": {
+      "nin_r": 75
+     }
+    },
+    {
+     "nsent": 1,
+     "text": "Ладно, отдай мастеру деньги, сам.",
+     "spk": "boss",
+     "shot": "master_office",
+     "banner": "ПУСТЬ МАСТЕР ДЕЛАЕТ",
+     "bstyle": "black",
+     "gest": {}
+    },
+    {
+     "nsent": 2,
+     "text": "А я пока своими обязанностями займусь. Опять этот минимум выполнять.",
+     "spk": "boss",
+     "shot": "desk_min",
+     "banner": "ОПЯТЬ ЭТОТ МИНИМУМ",
+     "bstyle": "black",
+     "gest": {}
+    }
+   ]
+  }
+ ]
+}

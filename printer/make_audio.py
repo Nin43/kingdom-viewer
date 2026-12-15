@@ -69,41 +69,92 @@ def find_gaps(x, min_len=0.09, thr_rel=0.10):
             i += 1
     return gaps
 
-def split_parts(x, parts, fps):
-    """Assign each part (t0, dur) by snapping to silence gaps at sentence ordinals."""
-    total_sent = sum(p["nsent"] for p in parts)
+import re
+
+def sent_chars(say):
+    """Char counts (letters/digits only) per sentence of the say text."""
+    sents = [s.strip() for s in re.split(r"(?<=[.!?…])\s+", say.strip()) if s.strip()]
+    return [max(1, len(re.sub(r"[^0-9A-Za-zА-Яа-яЁё]", "", s))) for s in sents]
+
+def align_bounds(gaps, est):
+    """DP: ordered subsequence of gap centers aligned to expected positions est,
+    minimizing sum of squared deviations; per-boundary fallback to est (penalty)."""
+    PEN = 0.10          # fallback cost ~ deviation 0.32s
+    S1, M = len(est), len(gaps)
+    INF = float("inf")
+    dp = [[INF] * (M + 1) for _ in range(S1 + 1)]
+    par = [[None] * (M + 1) for _ in range(S1 + 1)]
+    for g in range(M + 1):
+        dp[0][g] = 0.0
+    for i in range(1, S1 + 1):
+        e = est[i - 1]
+        for g in range(0, M + 1):
+            if dp[i - 1][g] + PEN < dp[i][g]:                    # fallback, no gap used
+                dp[i][g] = dp[i - 1][g] + PEN
+                par[i][g] = ("fb", g)
+            if g > 0 and dp[i][g - 1] < dp[i][g]:                # skip this gap
+                dp[i][g] = dp[i][g - 1]
+                par[i][g] = ("skip", g - 1)
+            if g > 0 and dp[i - 1][g - 1] + (gaps[g - 1] - e) ** 2 < dp[i][g]:
+                dp[i][g] = dp[i - 1][g - 1] + (gaps[g - 1] - e) ** 2
+                par[i][g] = ("use", g - 1)
+    out = []
+    i, g = S1, M
+    while i > 0:
+        act, g2 = par[i][g]
+        if act == "use":
+            out.append(gaps[g2]); i -= 1; g = g2
+        elif act == "fb":
+            out.append(est[i - 1]); i -= 1; g = g2
+        else:
+            g = g2
+    out.reverse()
+    return out
+
+def split_parts(x, parts, fps, say=""):
+    """Assign each part (t0, dur): sentence boundaries DP-aligned to silence gaps,
+    expected positions weighted by sentence char counts."""
     total_dur = len(x) / SR
     if len(parts) == 1:
         return [(0.0, total_dur)]
-    gaps = find_gaps(x)
-    # expected boundary fractions by sentence counts
+    ns = [p["nsent"] for p in parts]
+    ch = sent_chars(say)
+    if len(ch) != sum(ns):
+        ch = [1] * sum(ns)
+    tot_ch = sum(ch)
+    est = []
+    c = 0
+    for cc in ch[:-1]:
+        c += cc
+        est.append(c / tot_ch * total_dur)
+    gaps = find_gaps(x, min_len=0.06)
+    bounds = align_bounds([gc for gc, _gs, _ge in gaps], est)
+    for i in range(1, len(bounds)):                       # keep strict order
+        bounds[i] = max(bounds[i], bounds[i - 1] + 0.2)
     cum = 0
-    bounds = []
-    for p in parts[:-1]:
-        cum += p["nsent"]
-        bounds.append(cum / total_sent * total_dur)
-    chosen = []
-    used = set()
-    for bi, bt in enumerate(bounds):
-        best, bi_best = None, -1
-        for gi, (gc, gs, ge) in enumerate(gaps):
-            if gi in used:
-                continue
-            if chosen and gc <= chosen[-1]:
-                continue
-            if abs(gc - bt) < (best[0] if best else 1e9):
-                best, bi_best = (abs(gc - bt), gc), gi
-        if best and best[0] < 0.22 * total_dur / max(1, len(bounds) + 1) + 0.12:
-            chosen.append(best[1]); used.add(bi_best)
-        else:
-            prev = chosen[-1] if chosen else 0.0
-            nxt = total_dur
-            est = max(prev + 0.3, min(bt, nxt - 0.3 * (len(bounds) - bi)))
-            chosen.append(est)
+    pb = []
+    for n in ns[:-1]:
+        cum += n
+        pb.append(bounds[cum - 1])
+    # snap speaker-switch bounds into the nearest silence gap (<=0.35s away)
+    for i, b in enumerate(pb):
+        spk_a = parts[i].get("spk") if i < len(parts) else None
+        spk_b = parts[i + 1].get("spk") if i + 1 < len(parts) else None
+        if not spk_a or not spk_b or spk_a == spk_b or spk_a == "none" or spk_b == "none":
+            continue
+        best = None
+        for gs, ge, _gc in [(g[1], g[2], g[0]) for g in gaps]:
+            d = 0.0 if gs <= b <= ge else min(abs(b - gs), abs(b - ge))
+            if best is None or d < best[0]:
+                best = (d, gs, ge)
+        if best and best[0] <= 0.35:
+            pb[i] = min(max(b, best[1] + 0.02), best[2] - 0.02)
+    for i in range(1, len(pb)):
+        pb[i] = max(pb[i], pb[i - 1] + 0.2)
     res = []
     prev = 0.0
     for i, p in enumerate(parts):
-        end = chosen[i] if i < len(chosen) else total_dur
+        end = pb[i] if i < len(pb) else total_dur
         res.append((prev, max(0.15, end - prev)))
         prev = end
     return res
@@ -123,7 +174,7 @@ def main():
         peak = np.abs(x).max() or 1.0
         x = x * (0.85 / peak)
         env = envelope(x, FPS)
-        parts_t = split_parts(x, ph["parts"], FPS)
+        parts_t = split_parts(x, ph["parts"], FPS, ph.get("say", ""))
         dur = len(x) / SR
         need = int((t + dur) * SR) + int(GAP * SR)
         if len(mix) < need:
