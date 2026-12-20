@@ -19,40 +19,50 @@ blocks = re.findall(r"^(\d+)\.\s+(.+?)\s*$", raw, re.M)
 TEXTS = {int(k): t for k, t in blocks}
 
 SCENE = {
-    1: "sc_title", 2: "sc_valley", 3: "sl_skullbrain", 4: "sc_rubilo", 5: "sc_rubilo", 6: "sc_rubilo",
-    7: "sc_fire", 8: "sc_fire", 9: "sc_blizzard", 10: "sc_family", 11: "sc_family", 12: "sl_network",
-    13: "sl_network", 14: "sl_invent", 15: "sc_rubilo", 16: "sc_caveart", 17: "sl_climate", 18: "sl_climate",
-    19: "sc_caravan", 20: "sc_caravan", 21: "sc_house", 22: "sc_house", 23: "sc_market", 24: "sc_market",
-    25: "sc_market", 26: "sl_chain", 27: "sl_chain", 28: "sc_workshop", 29: "sc_workshop", 30: "sl_materials",
-    31: "sl_materials", 32: "sl_materials", 33: "sc_forgecity", 34: "sl_writing", 35: "sl_writing",
-    36: "sl_gear", 37: "sl_gear", 38: "sc_cave", 39: "sc_caveart", 40: "sc_caveart", 41: "sc_caveart",
-    42: "sl_network", 43: "sc_family", 44: "sc_forgecity", 45: "sc_forgecity", 46: "sc_forgecity",
-    47: "sc_valley", 48: "sc_title"}
-SLIDES = {"sl_skullbrain", "sl_network", "sl_invent", "sl_climate", "sl_chain", "sl_materials",
-          "sl_writing", "sl_gear"}
+    1: "sc_valley", 2: "sc_cliff_close", 3: "sl_skullbrain", 4: "sc_rubilo", 5: "sc_rubilo", 6: "sc_rubilo",
+    7: "sc_fire", 8: "sc_fire_close", 9: "sc_blizzard_walk", 10: "sc_snow", 11: "sc_winter_forest", 12: "sl_network",
+    13: "sl_network", 14: "sl_invent", 15: "sl_bones", 16: "sc_spear_hunt", 17: "sl_climate", 18: "sc_dawn_valley",
+    19: "sc_caravan", 20: "sc_river_cross", 21: "sc_house", 22: "sc_sunset_village", 23: "sc_market", 24: "sc_market_close",
+    25: "sc_workshop", 26: "sl_chain", 27: "sc_grain_field", 28: "sc_kiln_close", 29: "sl_food_row", 30: "sl_materials",
+    31: "sl_materials", 32: "sc_metal", 33: "sl_tools_progress", 34: "sl_writing", 35: "sl_writing",
+    36: "sl_gear", 37: "sl_gear", 38: "sc_cave_entrance", 39: "sc_painting_hand", 40: "sc_caveart", 41: "sc_teaching_close",
+    42: "sl_network", 43: "sc_family_close", 44: "sc_forgecity", 45: "sc_city_close", 46: "sc_city_night",
+    47: "sc_night_stars", 48: "sc_valley"}
+SLIDES = {"sl_skullbrain", "sl_network", "sl_invent", "sl_bones", "sl_climate", "sl_chain",
+          "sl_materials", "sl_writing", "sl_gear", "sl_tools_progress", "sl_food_row"}
 
 # камера (z0,z1,cx0,cy0,cx1,cy1) — центр в долях кадра
 def cam_for(b):
     rs = np.random.RandomState(b * 7 + 3)
     kind = b % 4
-    if b == 1: return (1.0, 1.22, .5, .45, .52, .5)
-    if b == 9: return (1.30, 1.02, .45, .55, .5, .5)
-    if b in (12, 13, 42): return (1.02, 1.25, .5, .5, .55, .5)   # схема
-    if b == 33: return (1.32, 1.12, .38, .58, .42, .55)
-    if b == 44: return (1.05, 1.30, .62, .5, .78, .42)
-    if b == 45: return (1.12, 1.34, .75, .38, .82, .32)
-    if b == 46: return (1.32, 1.02, .78, .35, .6, .42)
-    if b == 47: return (1.22, 1.0, .55, .5, .5, .48)
-    if b == 48: return (1.12, 1.0, .52, .5, .5, .5)
-    if kind == 0: return (1.02, 1.26, .5, .5, .5 + rs.uniform(-.08, .08), .5 + rs.uniform(-.06, .06))
-    if kind == 1: return (1.28, 1.06, .5 + rs.uniform(-.1, .1), .5, .5, .5)
-    if kind == 2: return (1.06, 1.06, .38 + rs.uniform(0, .1), .55, .62 - rs.uniform(0, .1), .45)
-    return (1.18, 1.22, .5, .42, .5, .55)
+    if b == 1: return (1.0, 1.14, .5, .48, .51, .5)
+    if b == 9: return (1.18, 1.02, .46, .55, .5, .5)
+    if b in (12, 13, 42): return (1.02, 1.16, .5, .5, .53, .5)
+    if b == 33: return (1.16, 1.05, .45, .55, .48, .52)
+    if b == 44: return (1.04, 1.18, .58, .5, .68, .44)
+    if b == 45: return (1.10, 1.22, .68, .42, .76, .38)
+    if b == 46: return (1.20, 1.03, .72, .4, .6, .45)
+    if b == 47: return (1.14, 1.0, .53, .5, .5, .49)
+    if b == 48: return (1.10, 1.0, .51, .5, .5, .5)
+    dx, dy = rs.uniform(-.05, .05), rs.uniform(-.04, .04)
+    if kind == 0: return (1.02, 1.17, .5, .5, .5 + dx, .5 + dy)
+    if kind == 1: return (1.18, 1.05, .5 + dx, .5 + dy, .5, .5)
+    if kind == 2: return (1.05, 1.05, .44, .52, .56, .48)
+    return (1.11, 1.15, .5, .47, .5, .52)
 
 CACHE = {}
 def scene(name):
     if name not in CACHE:
-        CACHE[name] = Image.open(f"work/assets_hist/{name}.jpg").convert("RGB")
+        im = Image.open(f"work/assets_hist2/{name}.jpg").convert("RGB")
+        w, h = im.size
+        want = 16 / 9
+        if w / h > want:
+            nw = int(h * want)
+            im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+        else:
+            nh = int(w / want)
+            im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+        CACHE[name] = im.resize((2560, 1440), Image.LANCZOS)
     return CACHE[name]
 
 def camera(img, z0, z1, cx0, cy0, cx1, cy1, p):
@@ -113,7 +123,7 @@ def draw_timer(d, t):
     d.text((W / 2, 42), label, font=F_SM, fill=(60, 46, 30), anchor="mm")
 
 import imageio
-writer = imageio.get_writer("work/videos/hist_300k.mp4", fps=FPS, codec="libx264",
+writer = imageio.get_writer("work/videos/hist_300k_v2.mp4", fps=FPS, codec="libx264",
                             quality=7, macro_block_size=None, ffmpeg_params=["-pix_fmt", "yuv420p", "-preset", "fast"])
 NF = int(DUR * FPS)
 for fi in range(NF):
@@ -134,6 +144,13 @@ for fi in range(NF):
     d = ImageDraw.Draw(img)
     if name not in SLIDES:
         draw_timer(d, t)
+    if b in (1, 48) and t < LEAD + 8:
+        ttl = "300 000 ЛЕТ"
+        F_TTL = ImageFont.truetype("work/fonts/RubikBold.ttf", 64)
+        tw = d.textlength(ttl, font=F_TTL)
+        d.rounded_rectangle((W/2 - tw/2 - 36, 92, W/2 + tw/2 + 36, 182), 18,
+                            fill=(255, 252, 244), outline=(30, 26, 20), width=5)
+        d.text((W/2, 137), ttl, font=F_TTL, fill=(60, 46, 30), anchor="mm")
     if t >= LEAD - 0.2:
         draw_subs(d, b, t)
     # фейды
@@ -152,7 +169,7 @@ print("video frames", NF)
 from imageio_ffmpeg import get_ffmpeg_exe
 import subprocess
 FF = get_ffmpeg_exe()
-subprocess.run([FF, "-y", "-loglevel", "error", "-i", "work/videos/hist_300k.mp4",
+subprocess.run([FF, "-y", "-loglevel", "error", "-i", "work/videos/hist_300k_v2.mp4",
                 "-i", "work/audio/audio_hist.wav", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-                "-shortest", "work/videos/hist_300k_final.mp4"], check=True)
+                "-shortest", "work/videos/hist_300k_v2_final.mp4"], check=True)
 print("final ok")
