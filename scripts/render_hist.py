@@ -173,7 +173,8 @@ def draw_subs(d, b, t):
     p = max(0.0, min(1.0, p))
     text = TEXTS[b].upper()
     words = text.split(" ")
-    k = min(len(words), max(1, int(p * len(words) + 0.5)))
+    import math as _m
+    k = min(len(words), max(1, int(_m.ceil(p * len(words) - 1e-6))))
     shown = words[:k]
     cur_word = shown[-1] if p < 1 else None
     lines = wrap(d, " ".join(shown), F_SUB, 900)
