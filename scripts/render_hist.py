@@ -20,6 +20,11 @@ raw = open("work/memory/hist_record_text.txt", encoding="utf-8").read()
 blocks = re.findall(r"^(\d+)\.\s+(.+?)\s*$", raw, re.M)
 TEXTS = {int(k): t for k, t in blocks}
 
+# караоке-синк к реальному голосу (энергия речи, паузы стопорят)
+SYNC = None
+if os.path.exists("work/memory/hist_sync.json"):
+    SYNC = json.load(open("work/memory/hist_sync.json"))
+
 SCENE = {
     1: ["sc_valley", "sc_valley2", "sc_mountains"],
     2: ["sc_cliff_close", "sc_cliff_wide", "sc_observer_view", "sc_footprints_trail"],
@@ -150,11 +155,25 @@ def wrap(d, text, font, maxw):
 
 def draw_subs(d, b, t):
     t0, dur = STARTS[b - 1], DURS[b - 1]
-    p = (t - t0) / max(0.1, dur * 0.86)
+    tl = t - t0
+    if SYNC and str(b) in SYNC.get("blocks", {}):
+        arr = SYNC["blocks"][str(b)]
+        dt = SYNC["dt"]
+        idx = tl / dt
+        if idx <= 0:
+            p = 0.0
+        elif idx >= len(arr) - 1:
+            p = 1.0
+        else:
+            i0 = int(idx)
+            frac = idx - i0
+            p = arr[i0] * (1 - frac) + arr[i0 + 1] * frac
+    else:
+        p = tl / max(0.1, dur * 0.86)
     p = max(0.0, min(1.0, p))
     text = TEXTS[b].upper()
     words = text.split(" ")
-    k = max(1, int(p * len(words) + 0.999)) if p < 1 else len(words)
+    k = min(len(words), max(1, int(p * len(words) + 0.5)))
     shown = words[:k]
     cur_word = shown[-1] if p < 1 else None
     lines = wrap(d, " ".join(shown), F_SUB, 900)
