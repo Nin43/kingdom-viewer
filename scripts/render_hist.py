@@ -10,8 +10,8 @@ T = json.load(open("work/memory/hist_times.json"))
 LEAD, STARTS, DURS, TOTAL = T["lead"], T["starts"], T["durs"], T["total"]
 DUR = math.ceil(TOTAL * FPS) / FPS
 
-F_SUB = ImageFont.truetype("work/fonts/RubikBold.ttf", 50)
-F_SM = ImageFont.truetype("work/fonts/RubikBold.ttf", 30)
+F_SUB = ImageFont.truetype("work/fonts/RubikBold.ttf", 33)
+F_SM = ImageFont.truetype("work/fonts/RubikBold.ttf", 22)
 
 raw = open("work/memory/hist_record_text.txt", encoding="utf-8").read()
 import re
@@ -35,45 +35,38 @@ SLIDES = {"sl_skullbrain", "sl_network", "sl_invent", "sl_bones", "sl_climate", 
 def cam_for(b):
     rs = np.random.RandomState(b * 7 + 3)
     kind = b % 4
-    if b == 1: return (1.0, 1.14, .5, .48, .51, .5)
-    if b == 9: return (1.18, 1.02, .46, .55, .5, .5)
-    if b in (12, 13, 42): return (1.02, 1.16, .5, .5, .53, .5)
-    if b == 33: return (1.16, 1.05, .45, .55, .48, .52)
-    if b == 44: return (1.04, 1.18, .58, .5, .68, .44)
-    if b == 45: return (1.10, 1.22, .68, .42, .76, .38)
-    if b == 46: return (1.20, 1.03, .72, .4, .6, .45)
-    if b == 47: return (1.14, 1.0, .53, .5, .5, .49)
-    if b == 48: return (1.10, 1.0, .51, .5, .5, .5)
-    dx, dy = rs.uniform(-.05, .05), rs.uniform(-.04, .04)
-    if kind == 0: return (1.02, 1.17, .5, .5, .5 + dx, .5 + dy)
-    if kind == 1: return (1.18, 1.05, .5 + dx, .5 + dy, .5, .5)
-    if kind == 2: return (1.05, 1.05, .44, .52, .56, .48)
-    return (1.11, 1.15, .5, .47, .5, .52)
+    dx0, dy0 = rs.uniform(-14, 14), rs.uniform(-8, 8)
+    dx1, dy1 = rs.uniform(-14, 14), rs.uniform(-8, 8)
+    if kind == 0: return (1.0, 1.04, dx0, dy0, dx1, dy1)
+    if kind == 1: return (1.04, 1.0, dx0, dy0, dx1, dy1)
+    if kind == 2: return (1.0, 1.04, dx0, dy0, -dx0, -dy0)
+    return (1.02, 1.02, dx0, dy0, dx1, dy1)
 
 CACHE = {}
 def scene(name):
     if name not in CACHE:
         im = Image.open(f"work/assets_hist2/{name}.jpg").convert("RGB")
         w, h = im.size
-        want = 16 / 9
-        if w / h > want:
-            nw = int(h * want)
-            im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
-        else:
-            nh = int(w / want)
-            im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
-        CACHE[name] = im.resize((2560, 1440), Image.LANCZOS)
+        sc = max(W / w, H / h)
+        bg = im.resize((int(w * sc) + 2, int(h * sc) + 2), Image.LANCZOS)
+        x = (bg.size[0] - W) // 2; y = (bg.size[1] - H) // 2
+        bg = bg.crop((x, y, x + W, y + H)).filter(__import__("PIL.ImageFilter", fromlist=["ImageFilter"]).GaussianBlur(26))
+        bg = bg.point(lambda p: int(p * 0.82))
+        sc2 = min(W / w, H / h)
+        fg = im.resize((max(1, int(w * sc2)), max(1, int(h * sc2))), Image.LANCZOS)
+        CACHE[name] = (fg, bg)
     return CACHE[name]
 
-def camera(img, z0, z1, cx0, cy0, cx1, cy1, p):
+def camera(imgs, z0, z1, dx0, dy0, dx1, dy1, p):
+    fg, bg = imgs
     z = z0 + (z1 - z0) * p
-    cx = cx0 + (cx1 - cx0) * p
-    cy = cy0 + (cy1 - cy0) * p
-    w, h = W / z, H / z
-    x = cx * W - w / 2
-    y = cy * H - h / 2
-    x = max(0, min(W - w, x)); y = max(0, min(H - h, y))
-    return img.crop((x, y, x + w, y + h)).resize((W, H), Image.LANCZOS)
+    dx = dx0 + (dx1 - dx0) * p
+    dy = dy0 + (dy1 - dy0) * p
+    canvas = bg.copy()
+    fw, fh = int(fg.size[0] * z), int(fg.size[1] * z)
+    fgr = fg.resize((fw, fh), Image.LANCZOS)
+    canvas.paste(fgr, ((W - fw) // 2 + int(dx), (H - fh) // 2 + int(dy)))
+    return canvas
 
 def wrap(d, text, font, maxw):
     words = text.split(" ")
@@ -96,15 +89,15 @@ def draw_subs(d, b, t):
     k = max(1, int(p * len(words) + 0.999)) if p < 1 else len(words)
     shown = words[:k]
     cur_word = shown[-1] if p < 1 else None
-    lines = wrap(d, " ".join(shown), F_SUB, 1150)
-    if len(lines) > 4:
-        fl = ImageFont.truetype("work/fonts/RubikBold.ttf", 38)
-        lines = wrap(d, " ".join(shown), fl, 1180)
+    lines = wrap(d, " ".join(shown), F_SUB, 900)
+    if len(lines) > 3:
+        fl = ImageFont.truetype("work/fonts/RubikBold.ttf", 27)
+        lines = wrap(d, " ".join(shown), fl, 980)
         font = fl
     else:
         font = F_SUB
     lh = int(font.size * 1.22)
-    y0 = H - 60 - len(lines) * lh
+    y0 = H - 40 - len(lines) * lh
     for li, line in enumerate(lines):
         ws = [d.textlength(w_, font=font) for w_ in line]
         total = sum(ws) + 12 * (len(line) - 1)
@@ -112,7 +105,7 @@ def draw_subs(d, b, t):
         y = y0 + li * lh
         for wi, w_ in enumerate(line):
             col = (255, 210, 40) if w_ == cur_word else (255, 255, 255)
-            d.text((cx, y), w_, font=font, fill=col, anchor="lm", stroke_width=7, stroke_fill=(10, 10, 10))
+            d.text((cx, y), w_, font=font, fill=col, anchor="lm", stroke_width=5, stroke_fill=(10, 10, 10))
             cx += ws[wi] + 12
 
 def draw_timer(d, t):
@@ -146,7 +139,7 @@ for fi in range(NF):
         draw_timer(d, t)
     if b in (1, 48) and t < LEAD + 8:
         ttl = "300 000 ЛЕТ"
-        F_TTL = ImageFont.truetype("work/fonts/RubikBold.ttf", 64)
+        F_TTL = ImageFont.truetype("work/fonts/RubikBold.ttf", 46)
         tw = d.textlength(ttl, font=F_TTL)
         d.rounded_rectangle((W/2 - tw/2 - 36, 92, W/2 + tw/2 + 36, 182), 18,
                             fill=(255, 252, 244), outline=(30, 26, 20), width=5)
