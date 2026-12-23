@@ -1,0 +1,30 @@
+РАБОТА ПОДОЖДЁТ. ДЕТСТВО — НЕТ. (клон Thought-Splice, манекены в масках-смайлах)
+Формат: 9:16, ~45с, БЕЗ диктора и БЕЗ текста в кадре (как оригинал) — только музыка.
+16 кадров по ~2.8с, живая камера. Текст только на энд-карте.
+
+СТИЛЬ (во все промпты): 3D rendered animation still, Blender Octane look, stylized soft shapes,
+dark desaturated navy-teal palette, orange-yellow + red accents, shallow DOF, film grain.
+ГЕРОЙ: faceless mannequin, white form-fitting bodysuit with black seam lines, small BLUE armband
+on right upper arm, full-head round YELLOW-ORANGE smiley-face mask (helmet-like) with black
+painted smiling eyes and mouth, thin RED strap with small red square buckle at the side.
+ТОЛПА: dark grey bodysuits, dark grey round smiley masks with red straps (same design, grey).
+ОФИС: dark navy night office, rows of desks + old monitors, tall windows, night city skyline,
+thin glowing RED laser lines along the floor.
+
+1. s01_office_wide — тёмный опенспейс ночью, ряды серых манекенов за мониторами, красные линии на полу, панорама города в окнах.
+2. s02_hero_typing — ГЕРОЙ (белый, жёлтая маска, синяя повязка) печатает за столом среди серых.
+3. s03_phone_close — вставка: телефон на столе светится — на экране детский рисунок (дом, палочки-семья).
+4. s04_hero_phone — герой держит телефон обеими руками, склонил голову, тёплый свет экрана на жёлтой маске.
+5. s05_monitor_redx — вставка: монирой с документом и большим красным крестом, гора бумаг в лотках.
+6. s06_drone_rows — вдоль бесконечных рядов одинаковых масок-работников, холодно, конвейер.
+7. s07_red_line — низкий ракурс: красная лазерная линия на полу уходит вдаль, ноги серых стоят на ней в ряд.
+8. s08_marching — серая толпа марширует колонной вдоль красной линии, герой неподвижно смотрит.
+9. s09_standup — герой резко встаёт, кресло откатилось, толпа не замечает.
+10. s10_against_flow — герой идёт ПРОТИВ потока серых манекенов в коридоре (ключевой кадр оригинала).
+11. s11_step_over — крупно: его белая нога переступает светящуюся красную линию на полу.
+12. s12_exit_light — герой идёт к стеклянным дверям со светом, за спиной тёмный офис и работающие.
+13. s13_mask_in_hand — в дверном проёме держит жёлтую маску в руке, оглядывается на тёмный офис.
+14. s14_doorway_child — тёплый золотой дверной проём дома: маленький ребёнок-маннекен в белом с маленькой жёлтой маской бежит обнимать.
+15. s15_hug_lift — герой поднимает ребёнка в объятиях, золотой свет заката заливает кадр.
+16. s16_endcard — силуэты героя и ребёнка уходят за руки в золотой закат (текст в рендере:
+«РАБОТА ПОДОЖДЁТ.» / «ДЕТСТВО — НЕТ.» / мелко «А ТЫ? НАПИШИ В КОММЕНТАРИЯХ»).
