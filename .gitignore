@@ -49,6 +49,7 @@ sick/sick_nin.mp4
 sick/voice/spd/
 sick/__pycache__/
 ref5/
+ref6/
 goose/qa/
 goose/prev_*.jpg
 goose/mix.wav
@@ -57,3 +58,11 @@ goose/video_only.mp4
 goose/goose_nin.mp4
 goose/voice/spd/
 goose/__pycache__/
+coffee/qa/
+coffee/prev_*.jpg
+coffee/mix.wav
+coffee/timing.json
+coffee/video_only.mp4
+coffee/coffee_nin.mp4
+coffee/voice/spd/
+coffee/__pycache__/
