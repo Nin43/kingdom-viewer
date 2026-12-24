@@ -1,0 +1,16 @@
+{
+  "name": "tools2d",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "skia-canvas": "^4.0.2"
+  }
+}
