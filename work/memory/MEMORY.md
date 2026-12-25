@@ -506,3 +506,9 @@ HUD оригинала воспроизведён точно: МЕСЯЦ | ДЕ�
 - РАЗВЁРНУТО: `/home/user/oga` (вне репо, чтобы не пух git), `npm install --ignore-scripts` (без Electron binary — TLS до github releases не проходит), патч `src/lib/muapi.js` baseUrl → всегда `https://api.muapi.ai` и `vite.config.mjs` host 0.0.0.0/allowedHosts, запуск `npx vite --host 0.0.0.0 --port 5173` (preview).
 - ВАЖНО: песочница НЕ видит api.muapi.ai (curl 000), поэтому vite-прокси `/api` мёртв — запросы идут напрямую из браузера юзера (нужен его Muapi-ключ; если CORS ругнётся — искать обход или десктоп-версию).
 - Десктоп-версия (electron) + локальные модели sd.cpp/Wan2GP требуют GPU и скачивания весов с HF — в песочнице недоступно.
+
+## §30. Free AI Studio — бесплатная генерация (2026-12-25)
+- Юзер: «Все что платно отпадает и остальное можешь проверить». OGA (muapi) ОТПАДАЕТ — платный ключ.
+- ПРОВЕРЕНО (web_search, дек.2026): бесплатных без ключа осталось два — (1) Pollinations legacy `image.pollinations.ai/prompt/...` (CORS *, 1 кадр/45с на IP, ≤768×768, логотип, бывает 402; текущий gen.pollinations.ai — 401 без ключа); (2) AI Horde `aihorde.net/api/v2` с анонимным ключом `0000000000` (512px, очередь 30–120с, без логотипа, CORS ок — на нём работает ArtBot). Puter.js — только со входом в аккаунт; CF Workers AI — нужен токен; локальные SD — нужен GPU (в песочнице 2 vCPU/3ГБ/без GPU, веса с HF недоступны).
+- СДЕЛАНО: `work/freeai/` (index.html + style.css + app.js + server.js, статик, node http 0.0.0.0:8080) — студия с двумя бесплатными провайдерами, авто-тест обоих, cooldown 45с для Pollinations, очередь Horde с поллингом, история в localStorage, скачивание blob→fallback. Запуск: `node work/freeai/server.js` (preview 8080).
+- OGA-клон `/home/user/oga` остановлен (порт 5173 свободен), оставлен как есть.
