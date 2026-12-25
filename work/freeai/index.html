@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free AI Studio — бесплатная генерация без ключей</title>
+<title>Картинки бесплатно</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,63 +11,68 @@
   <div class="brand">
     <div class="dot"></div>
     <div>
-      <h1>Free AI Studio</h1>
-      <p>Генерация картинок без оплаты и без ключей · работает прямо в твоём браузере</p>
+      <h1>Картинки бесплатно</h1>
+      <p>Пиши что нарисовать — жми кнопку. Без оплаты, без ключей.</p>
     </div>
   </div>
   <div class="providers" id="providers">
-    <span class="chip" data-p="pollinations"><b>Pollinations</b><i>быстро</i><em>проверяю…</em></span>
-    <span class="chip" data-p="horde"><b>AI Horde</b><i>качественнее</i><em>проверяю…</em></span>
+    <span class="chip" data-p="pollinations"><b>Сервис 1</b><i>быстрый</i><em>проверяю…</em></span>
+    <span class="chip" data-p="horde"><b>Сервис 2</b><i>запасной</i><em>проверяю…</em></span>
   </div>
 </header>
 
 <main>
   <section class="panel">
-    <label class="lbl" for="prompt">Промпт</label>
-    <textarea id="prompt" rows="4" placeholder="например: красный фон, чёрная кинетическая типографика, инфографика про мозг, конденсированный шрифт, гравюра"></textarea>
+    <label class="lbl" for="prompt">Что нарисовать</label>
+    <textarea id="prompt" rows="5" placeholder="Опиши картинку словами. Например: красный фон, чёрный мозг гравюрой, крупный узкий шрифт, плакат про алкоголь"></textarea>
 
     <div class="row">
       <div class="field">
-        <label class="lbl" for="neg">Чего не нужно (только AI Horde)</label>
-        <input id="neg" type="text" placeholder="text, watermark, blurry">
-      </div>
-      <div class="field">
-        <label class="lbl" for="size">Размер</label>
+        <label class="lbl" for="size">Формат</label>
         <select id="size">
-          <option value="768x768">768×768 — квадрат</option>
-          <option value="576x768">576×768 — вертикаль</option>
-          <option value="768x576">768×576 — горизонт</option>
-          <option value="512x512">512×512 — быстро (Horde бесплатно)</option>
-          <option value="1080x1920">1080×1920 — вертикаль HD (может обрезаться)</option>
+          <option value="768x768">Квадрат</option>
+          <option value="576x768">Вертикаль (как сторис)</option>
+          <option value="768x576">Горизонталь (как видео)</option>
         </select>
       </div>
       <div class="field">
-        <label class="lbl" for="seed">Seed</label>
+        <label class="lbl" for="seed">Вариант</label>
         <div class="inline">
           <input id="seed" type="number" value="7" min="0" max="99999999">
-          <button class="mini" id="dice" title="случайный seed">🎲</button>
+          <button class="mini" id="dice" title="другой вариант">🎲</button>
         </div>
-      </div>
-      <div class="field">
-        <label class="lbl" for="model">Модель Pollinations</label>
-        <select id="model">
-          <option value="flux">flux — качество</option>
-          <option value="turbo">turbo — скорость</option>
-        </select>
       </div>
     </div>
 
     <div class="actions">
-      <button class="primary" id="go-p">Сгенерировать · Pollinations <span class="k">бесплатно, ~5с</span></button>
-      <button class="primary alt" id="go-h">Сгенерировать · AI Horde <span class="k">бесплатно, в очереди ~1 мин</span></button>
-      <button class="ghost" id="test">Проверить провайдеров</button>
+      <button class="primary big" id="go">Сгенерировать картинку</button>
+      <button class="ghost" id="test">Проверить, работает ли</button>
     </div>
-    <p class="hint" id="hint"></p>
+    <p class="hint" id="hint">Готово к работе. Напиши, что нарисовать.</p>
+
+    <details class="adv">
+      <summary>Дополнительно</summary>
+      <div class="field">
+        <label class="lbl" for="neg">Чего не нужно</label>
+        <input id="neg" type="text" placeholder="text, watermark, размытость">
+      </div>
+      <div class="field">
+        <label class="lbl" for="model">Скорость / качество</label>
+        <select id="model">
+          <option value="flux">качество (чуть медленнее)</option>
+          <option value="turbo">скорость</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="mini" id="go-p">Только сервис 1 (быстрый)</button>
+        <button class="mini" id="go-h">Только сервис 2 (без логотипа, в очереди)</button>
+      </div>
+    </details>
   </section>
 
   <section class="stage">
     <div class="stage-head">
-      <h2>Результат</h2>
+      <h2>Картинка</h2>
       <div class="stage-tools" id="tools" hidden>
         <a id="dl" class="mini" download="image.jpg">Скачать</a>
         <a id="open" class="mini" target="_blank" rel="noopener">Открыть</a>
@@ -77,27 +82,26 @@
     <div class="canvas" id="canvas">
       <div class="empty" id="empty">
         <div class="empty-ico">◍</div>
-        <p>Пусто. Напиши промпт и нажми «Сгенерировать».</p>
+        <p>Здесь появится картинка.</p>
       </div>
       <img id="img" alt="" hidden>
-      <div class="spinner" id="spin" hidden><div></div><span id="spinText">Генерирую…</span></div>
+      <div class="spinner" id="spin" hidden><div></div><span id="spinText">Рисую…</span></div>
     </div>
     <div class="meta" id="meta"></div>
   </section>
 
   <section class="history">
-    <div class="stage-head"><h2>История <span class="count" id="hcount"></span></h2>
+    <div class="stage-head"><h2>Что уже сделано <span class="count" id="hcount"></span></h2>
       <button class="mini" id="clear">Очистить</button></div>
     <div class="grid" id="grid"></div>
   </section>
 
   <section class="notes">
-    <h2>Честно о лимитах</h2>
+    <h2>Почему бесплатно</h2>
     <ul>
-      <li><b>Pollinations</b> — без ключа анонимный доступ: 1 картинка примерно раз в 45 секунд на IP, площадь кадра до 768×768, в углу логотип. Хост объявлен как «best effort»: может ответить 402, если лимит исчерпан — просто подожди.</li>
-      <li><b>AI Horde</b> — сеть волонтёров, которые дают свои видеокарты. Анонимный ключ <code>0000000000</code>: 512×512, без логотипа, но надо отстоять очередь (обычно 30–120 с). Иногда отказывает, если все заняты.</li>
-      <li>Всё, что требует ключа или баланса (Muapi, fal, Replicate, OpenAI, Flux Pro) — не используется: тут их нет.</li>
-      <li>Локальные модели (Stable Diffusion на твоём ПК) — бесплатно и без лимитов, но нужна видеокарта. Скажи — распишу установку.</li>
+      <li>Картинки рисуют два открытых сервиса: <b>Pollinations</b> (быстро, но не чаще одной картинки в 45 секунд) и <b>AI Horde</b> — сеть людей, которые дают свои видеокарты (медленнее, зато без логотипа и без паузы).</li>
+      <li>Кнопка сама пробует первый, и если он занят — переключается на второй. Ничего настраивать не надо.</li>
+      <li>Всё работает прямо в твоём браузере, никакие ключи не нужны и никуда не отправляются.</li>
     </ul>
   </section>
 </main>
