@@ -17,6 +17,22 @@ NAVY   = (30, 42, 74)
 VIOLET = (150, 96, 216)
 WHITE  = (255, 255, 255)
 GREEN  = (70, 200, 110)
+# pastel prop palette (ref5-style detailed rooms)
+SAGE    = (184, 207, 198)   # cabinets / sofa
+SAGE_D  = (150, 178, 166)   # darker sage edges
+SKYBLUE = (214, 232, 238)   # window panes
+BLDG    = (165, 188, 203)   # city buildings in window
+CREAM   = (247, 239, 227)   # counters / shelves / floor band
+FLOORB  = (250, 242, 230)   # floor band
+KETTLEY = (242, 185, 59)    # yellow kettle
+YELLOW  = (240, 195, 60)    # yellow signs / banners
+SALMON  = (232, 106, 94)    # red boxes / calendar top / roofs
+LEAF    = (126, 166, 158)   # plant leaves
+LEAF_D  = (105, 148, 139)
+BEAK    = (242, 153, 42)    # goose beak / feet
+HEART   = (232, 106, 94)
+BOOKS   = [(232, 106, 94), (240, 195, 60), (126, 166, 158),
+           (165, 188, 203), (255, 255, 255), (184, 207, 198)]
 
 FDIR = "/usr/share/fonts/truetype/dejavu/"
 _fc = {}

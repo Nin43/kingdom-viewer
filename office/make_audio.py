@@ -12,6 +12,7 @@ FPS = 24
 TEMPO = 1.25        # voice speed-up toward the original's brisk pace
 GAP = 0.30          # pause between phrases
 START = 0.30        # initial offset
+MIN_DUR = 1.05      # quick beats ("Свадьба.", "Видел.") still get ~1s of screen time
 BASE = os.path.dirname(os.path.abspath(__file__))
 
 def load_wav(path):
@@ -159,14 +160,17 @@ def split_parts(x, parts, fps, say=""):
         prev = end
     return res
 
+import sys
+PROJ = sys.argv[1] if len(sys.argv) > 1 else "."
+
 def main():
-    phrases = json.load(open(os.path.join(BASE, "phrases.json")))["phrases"]
+    phrases = json.load(open(os.path.join(BASE, PROJ, "phrases.json")))["phrases"]
     mix = np.zeros(int(START * SR), dtype=np.float32)
     t = START
     out_phrases = []
     missing = []
     for ph in phrases:
-        path = os.path.join(BASE, ph["file"])
+        path = os.path.join(BASE, PROJ, ph["file"])
         if not os.path.exists(path):
             missing.append(ph["id"])
             continue
@@ -176,6 +180,15 @@ def main():
         env = envelope(x, FPS)
         parts_t = split_parts(x, ph["parts"], FPS, ph.get("say", ""))
         dur = len(x) / SR
+        if dur < MIN_DUR:                        # pad very short clips with silence
+            pad = int((MIN_DUR - dur) * SR)
+            x = np.concatenate([x, np.zeros(pad, dtype=np.float32)])
+            env = envelope(x, FPS)
+            if len(parts_t) == 1:
+                parts_t = [(parts_t[0][0], MIN_DUR)]
+            else:
+                parts_t[-1] = (parts_t[-1][0], parts_t[-1][1] + (MIN_DUR - dur))
+            dur = MIN_DUR
         need = int((t + dur) * SR) + int(GAP * SR)
         if len(mix) < need:
             mix = np.concatenate([mix, np.zeros(need - len(mix), dtype=np.float32)])
@@ -193,11 +206,11 @@ def main():
     mix = mix[: int(total * SR)]
     mix = np.clip(mix, -1, 1)
     stereo = np.stack([mix, mix], axis=1)
-    with wave.open(os.path.join(BASE, "mix.wav"), "wb") as w:
+    with wave.open(os.path.join(BASE, PROJ, "mix.wav"), "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((stereo * 32767).astype(np.int16).tobytes())
     json.dump({"fps": FPS, "duration": round(total, 4), "phrases": out_phrases},
-              open(os.path.join(BASE, "timing.json"), "w"), ensure_ascii=False, indent=1)
+              open(os.path.join(BASE, PROJ, "timing.json"), "w"), ensure_ascii=False, indent=1)
     print(f"mix {total:.2f}s, phrases {len(out_phrases)}, missing: {missing or 'none'}")
 
 if __name__ == "__main__":
