@@ -550,3 +550,10 @@ HUD оригинала воспроизведён точно: МЕСЯЦ | ДЕ�
 - v5 = 39.9 c, 32 плана, звук — оригинальная тема. `scripts/gft_intro_scene.js` (карта ассетов ai/ai2/ai3/ai4), рендер `scripts/render_gft_intro.js`, `FADE=0.14`.
 - СДАНО: `/исход.Нин/gft_nin_trailer_v5.mp4` rev `01663b374ec9ce7000000034bf09651` (21,535,187 B).
 - ОСТАЛОСЬ на следующий ход (лимит картинок): `grandpa_chair.png` (дед в кресле с лампой), `group_photo.png` (общее фото группы в рамке), статуя лесоруба, чердак, рыжая кассирша; затем вставить в сетку.
+
+## §36. v6 — 41 план, быстрый монтаж (28.12.2026)
+- Юзер: «добавим сцен, чтобы 1 кадр не стоял несколько секунд».
+- Сгенерировано 10 новых (`work/gft/ai5/`): `valley2.png`, `tower2.png`, `lumberjack.png` (статуя лесоруба), `forest_path.png`, `cashier.png` (рыжая кассирша), `grandpa_chair.png` (дед в кресле), `group_photo.png` (общее фото группы: дед, Нин, Мия, здоровяк-мастеровой, рыжая кассирша), `attic.png`, `logo_plate.png`, `forest_monster.png`.
+- v6 = 39.9 c, 41 план, максимум ~1.0–1.1 с на кадр (логотип разрезан на 2 фона: `logoPlate` 35.6–37.6 и `logoBg` 37.6–39.9, текст непрерывный). Все 5 «долгих» планов разбиты.
+- СДАНО: `/исход.Нин/gft_nin_trailer_v6.mp4` rev `01663b397a9d58d000000034bf09651` (23,363,892 B).
+- Сетка v6 (41): valley, valley2, lumberjack, tower2, towerTxt, kidsBench, gpStreet, street, shackSign, shopKids, shop, cashiers, glade, gpShop, ninRun, forestMonster, eyesWall, question, hero, caveSkull, journalHand, pairShop, shackNin, gpShop, gpChair, forestPath, campfire, monsterCamp, campNin, attic, ninJournal, roofNight, photo, groupPhoto, gnomes, villain, villMacro, endShack, forestPath, logoPlate, logoBg.

@@ -11,6 +11,7 @@ const A1 = path.join(ROOT, 'work/gft/ai');
 const A2 = path.join(ROOT, 'work/gft/ai2');
 const A3 = path.join(ROOT, 'work/gft/ai3');
 const A4 = path.join(ROOT, 'work/gft/ai4');
+const A5 = path.join(ROOT, 'work/gft/ai5');
 
 GlobalFonts.registerFromPath(path.join(ROOT, 'work/fonts/BebasNeue-Regular.ttf'), 'Bebas');
 GlobalFonts.registerFromPath(path.join(ROOT, 'work/fonts/Montserrat.ttf'), 'Mont');
@@ -22,38 +23,47 @@ const lerp = (a, b, t) => a + (b - a) * t;
 
 /* --- сетка планов: тайминги взяты из оригинала --- */
 const SHOTS = [
-  { img: 'valley',     t0: 0.0,  t1: 2.4,  z0: 1.14, z1: 1.02, cx: 0.46, cy: 0.46 },
-  { img: 'towerTxt',   t0: 2.4,  t1: 5.0,  z0: 1.10, z1: 1.00, cx: 0.40, cy: 0.50 },
-  { img: 'kidsBench',  t0: 5.0,  t1: 6.0,  z0: 1.14, z1: 1.03, cx: 0.52, cy: 0.52 },
-  { img: 'gpStreet',   t0: 6.0,  t1: 7.4,  z0: 1.03, z1: 1.13, cx: 0.50, cy: 0.50 },
-  { img: 'street',     t0: 7.4,  t1: 8.0,  z0: 1.12, z1: 1.02, cx: 0.50, cy: 0.55 },
-  { img: 'shackSign',  t0: 8.0,  t1: 9.0,  z0: 1.14, z1: 1.03, cx: 0.50, cy: 0.50 },
-  { img: 'shopKids',   t0: 9.0,  t1: 10.4, z0: 1.03, z1: 1.12, cx: 0.50, cy: 0.50 },
-  { img: 'shop',       t0: 10.4, t1: 11.4, z0: 1.14, z1: 1.02, cx: 0.50, cy: 0.50 },
-  { img: 'glade',      t0: 11.4, t1: 12.6, z0: 1.04, z1: 1.14, cx: 0.50, cy: 0.52 },
-  { img: 'gpShop',     t0: 12.6, t1: 13.6, z0: 1.12, z1: 1.02, cx: 0.50, cy: 0.48 },
-  { img: 'ninRun',     t0: 13.6, t1: 14.4, z0: 1.04, z1: 1.14, cx: 0.55, cy: 0.48 },
-  { img: 'eyesWall',   t0: 14.4, t1: 15.2, z0: 1.12, z1: 1.00, cx: 0.50, cy: 0.50 },
-  { img: 'question',   t0: 15.2, t1: 16.0, z0: 1.14, z1: 1.02, cx: 0.56, cy: 0.50 },
-  { img: 'hero',       t0: 16.0, t1: 17.2, z0: 1.06, z1: 1.16, cx: 0.50, cy: 0.55 },
-  { img: 'caveSkull',  t0: 17.2, t1: 18.6, z0: 1.04, z1: 1.14, cx: 0.50, cy: 0.48 },
-  { img: 'journalHand',t0: 18.6, t1: 19.6, z0: 1.14, z1: 1.02, cx: 0.50, cy: 0.50 },
-  { img: 'pairShop',   t0: 19.6, t1: 20.6, z0: 1.12, z1: 1.01, cx: 0.52, cy: 0.50 },
-  { img: 'shackNin',   t0: 20.6, t1: 21.6, z0: 1.03, z1: 1.13, cx: 0.50, cy: 0.52 },
-  { img: 'gpShop',     t0: 21.6, t1: 22.4, z0: 1.02, z1: 1.10, cx: 0.48, cy: 0.46 },
-  { img: 'campfire',   t0: 22.4, t1: 23.4, z0: 1.04, z1: 1.14, cx: 0.50, cy: 0.52 },
-  { img: 'monsterCamp',t0: 23.4, t1: 24.6, z0: 1.10, z1: 1.00, cx: 0.50, cy: 0.48 },
-  { img: 'shop',       t0: 24.6, t1: 25.4, z0: 1.02, z1: 1.12, cx: 0.50, cy: 0.50 },
-  { img: 'journal',    t0: 25.4, t1: 26.6, z0: 1.12, z1: 1.02, cx: 0.50, cy: 0.50 },
-  { img: 'ninJournal', t0: 26.6, t1: 27.8, z0: 1.05, z1: 1.15, cx: 0.52, cy: 0.50 },
-  { img: 'roofNight',  t0: 27.8, t1: 29.0, z0: 1.12, z1: 1.00, cx: 0.50, cy: 0.46 },
-  { img: 'photo',      t0: 29.0, t1: 30.6, z0: 1.02, z1: 1.13, cx: 0.50, cy: 0.50 },
-  { img: 'gnomes',     t0: 30.6, t1: 31.8, z0: 1.10, z1: 1.00, cx: 0.50, cy: 0.52 },
-  { img: 'villain',    t0: 31.8, t1: 33.0, z0: 1.02, z1: 1.12, cx: 0.50, cy: 0.48, glitch: 1 },
-  { img: 'villMacro',  t0: 33.0, t1: 34.2, z0: 1.12, z1: 1.00, cx: 0.50, cy: 0.46, glitch: 2 },
-  { img: 'endShack',   t0: 34.2, t1: 35.4, z0: 1.12, z1: 1.01, cx: 0.50, cy: 0.52 },
-  { img: 'campNin',    t0: 35.4, t1: 36.4, z0: 1.04, z1: 1.12, cx: 0.50, cy: 0.52 },
-  { img: 'logo',       t0: 36.4, t1: 39.9, z0: 1.10, z1: 1.15, cx: 0.50, cy: 0.52 },
+  { img: 'valley', t0: 0.00, t1: 1.00, z0: 1.14, z1: 1.05, cx: 0.46, cy: 0.46 },
+  { img: 'valley2', t0: 1.00, t1: 2.00, z0: 1.10, z1: 1.00, cx: 0.50, cy: 0.48 },
+  { img: 'lumberjack', t0: 2.00, t1: 3.00, z0: 1.05, z1: 1.14, cx: 0.50, cy: 0.50 },
+  { img: 'tower2', t0: 3.00, t1: 3.90, z0: 1.12, z1: 1.00, cx: 0.50, cy: 0.46 },
+  { img: 'towerTxt', t0: 3.90, t1: 4.90, z0: 1.10, z1: 1.01, cx: 0.40, cy: 0.50 },
+  { img: 'kidsBench', t0: 4.90, t1: 5.80, z0: 1.14, z1: 1.03, cx: 0.52, cy: 0.52 },
+  { img: 'gpStreet', t0: 5.80, t1: 6.80, z0: 1.03, z1: 1.13, cx: 0.50, cy: 0.50 },
+  { img: 'street', t0: 6.80, t1: 7.60, z0: 1.12, z1: 1.02, cx: 0.50, cy: 0.55 },
+  { img: 'shackSign', t0: 7.60, t1: 8.60, z0: 1.14, z1: 1.03, cx: 0.50, cy: 0.50 },
+  { img: 'shopKids', t0: 8.60, t1: 9.60, z0: 1.03, z1: 1.12, cx: 0.50, cy: 0.50 },
+  { img: 'shop', t0: 9.60, t1: 10.50, z0: 1.14, z1: 1.02, cx: 0.50, cy: 0.50 },
+  { img: 'cashiers', t0: 10.50, t1: 11.40, z0: 1.12, z1: 1.01, cx: 0.52, cy: 0.48 },
+  { img: 'glade', t0: 11.40, t1: 12.30, z0: 1.04, z1: 1.14, cx: 0.50, cy: 0.52 },
+  { img: 'gpShop', t0: 12.30, t1: 13.20, z0: 1.12, z1: 1.02, cx: 0.50, cy: 0.48 },
+  { img: 'ninRun', t0: 13.20, t1: 14.10, z0: 1.04, z1: 1.14, cx: 0.55, cy: 0.48 },
+  { img: 'forestMonster', t0: 14.10, t1: 15.00, z0: 1.10, z1: 1.00, cx: 0.50, cy: 0.46 },
+  { img: 'eyesWall', t0: 15.00, t1: 15.70, z0: 1.12, z1: 1.00, cx: 0.50, cy: 0.50 },
+  { img: 'question', t0: 15.70, t1: 16.60, z0: 1.14, z1: 1.02, cx: 0.56, cy: 0.50 },
+  { img: 'hero', t0: 16.60, t1: 17.60, z0: 1.06, z1: 1.16, cx: 0.50, cy: 0.55 },
+  { img: 'caveSkull', t0: 17.60, t1: 18.60, z0: 1.04, z1: 1.14, cx: 0.50, cy: 0.48 },
+  { img: 'journalHand', t0: 18.60, t1: 19.40, z0: 1.14, z1: 1.02, cx: 0.50, cy: 0.50 },
+  { img: 'pairShop', t0: 19.40, t1: 20.30, z0: 1.12, z1: 1.01, cx: 0.52, cy: 0.50 },
+  { img: 'shackNin', t0: 20.30, t1: 21.20, z0: 1.03, z1: 1.13, cx: 0.50, cy: 0.52 },
+  { img: 'gpShop', t0: 21.20, t1: 22.10, z0: 1.02, z1: 1.10, cx: 0.48, cy: 0.46 },
+  { img: 'gpChair', t0: 22.10, t1: 23.00, z0: 1.10, z1: 1.00, cx: 0.50, cy: 0.50 },
+  { img: 'forestPath', t0: 23.00, t1: 23.90, z0: 1.04, z1: 1.14, cx: 0.50, cy: 0.52 },
+  { img: 'campfire', t0: 23.90, t1: 24.80, z0: 1.04, z1: 1.14, cx: 0.50, cy: 0.52 },
+  { img: 'monsterCamp', t0: 24.80, t1: 25.70, z0: 1.10, z1: 1.00, cx: 0.50, cy: 0.48 },
+  { img: 'campNin', t0: 25.70, t1: 26.60, z0: 1.04, z1: 1.12, cx: 0.50, cy: 0.52 },
+  { img: 'attic', t0: 26.60, t1: 27.50, z0: 1.12, z1: 1.00, cx: 0.50, cy: 0.48 },
+  { img: 'ninJournal', t0: 27.50, t1: 28.40, z0: 1.05, z1: 1.15, cx: 0.52, cy: 0.50 },
+  { img: 'roofNight', t0: 28.40, t1: 29.30, z0: 1.12, z1: 1.00, cx: 0.50, cy: 0.46 },
+  { img: 'photo', t0: 29.30, t1: 30.20, z0: 1.02, z1: 1.13, cx: 0.50, cy: 0.50 },
+  { img: 'groupPhoto', t0: 30.20, t1: 31.10, z0: 1.10, z1: 1.01, cx: 0.50, cy: 0.50 },
+  { img: 'gnomes', t0: 31.10, t1: 32.00, z0: 1.10, z1: 1.00, cx: 0.50, cy: 0.52 },
+  { img: 'villain', t0: 32.00, t1: 32.90, z0: 1.02, z1: 1.12, cx: 0.50, cy: 0.48, glitch: 1 },
+  { img: 'villMacro', t0: 32.90, t1: 33.80, z0: 1.12, z1: 1.00, cx: 0.50, cy: 0.46, glitch: 2 },
+  { img: 'endShack', t0: 33.80, t1: 34.70, z0: 1.12, z1: 1.01, cx: 0.50, cy: 0.52 },
+  { img: 'forestPath', t0: 34.70, t1: 35.60, z0: 1.14, z1: 1.02, cx: 0.50, cy: 0.50 },
+  { img: 'logoPlate', t0: 35.60, t1: 37.60, z0: 1.14, z1: 1.04, cx: 0.50, cy: 0.50 },
+  { img: 'logoBg', t0: 37.60, t1: 39.90, z0: 1.02, z1: 1.14, cx: 0.50, cy: 0.52 },
 ];
 
 function drawTracked(ctx, text, x, y, spacing, opt = {}) {
@@ -94,8 +104,8 @@ function drawShot(ctx, shot, t, assets) {
 /* --- надписи --- */
 function drawOverlays(ctx, t, assets) {
   // 1. «НИН» мелом на скале (кадр героя, 19.4–22.8)
-  if (t > 16.1 && t < 17.2) {
-    const a = easeOut(clamp((t - 16.1) / 0.35)) * (1 - clamp((t - 16.9) / 0.3));
+  if (t > 16.7 && t < 17.6) {
+    const a = easeOut(clamp((t - 16.7) / 0.3)) * (1 - clamp((t - 17.35) / 0.25));
     ctx.save();
     ctx.translate(W * 0.245, H * 0.30);
     ctx.rotate(-0.06);
@@ -105,14 +115,14 @@ function drawOverlays(ctx, t, assets) {
   }
 
   // 2. подпись под знаком «?» (16.0–19.4)
-  if (t > 15.25 && t < 16.0) {
-    const a = easeOut(clamp((t - 15.2) / 0.4)) * (1 - clamp((t - 15.85) / 0.15));
+  if (t > 15.75 && t < 16.55) {
+    const a = easeOut(clamp((t - 15.75) / 0.3)) * (1 - clamp((t - 16.3) / 0.25));
     drawTracked(ctx, 'ЧТО ЭТО ЗНАЧИТ?', W / 2, H * 0.90, 12, { font: '700 26px Bebas', color: `rgba(255,238,214,${a})` });
   }
 
   // 3. злодей (22.8–26.0)
-  if (t > 31.9 && t < 34.0) {
-    const a = easeOut(clamp((t - 31.9) / 0.4)) * (1 - clamp((t - 33.7) / 0.3));
+  if (t > 32.1 && t < 33.7) {
+    const a = easeOut(clamp((t - 32.1) / 0.3)) * (1 - clamp((t - 33.4) / 0.3));
     drawTracked(ctx, 'ВЛАДЫКА ЭКРАНА', W / 2, H * 0.90, 12, { font: '700 26px Bebas', color: `rgba(180,245,255,${a})` });
   }
 
@@ -127,12 +137,12 @@ function drawOverlays(ctx, t, assets) {
     drawTracked(ctx, txt, 0, 0, 9, { font: `900 ${size}px Bebas`, color: `rgba(250,247,236,${a * 0.95})` });
     ctx.restore();
   };
-  graffiti('МИЯ', 19.7, 20.6, 0.235, 0.28, 78);
-  graffiti('ДЕД', 21.7, 22.4, 0.230, 0.26, 82);
+  graffiti('МИЯ', 19.5, 20.3, 0.235, 0.28, 78);
+  graffiti('ДЕД', 21.3, 22.1, 0.230, 0.26, 82);
 
   // 4. логотип (36.3–39.9)
-  if (t > 36.6) {
-    const lt = t - 36.6;
+  if (t > 35.8) {
+    const lt = t - 35.8;
     const a = easeOut(clamp(lt / 0.7));
     const sc = 1 + 0.04 * easeOut(clamp(lt / 2.0));
     ctx.save();
@@ -150,21 +160,25 @@ function drawOverlays(ctx, t, assets) {
 
 async function init() {
   const map = {
-    valley: [A2, 'valley.png'], towerTxt: [A2, 'tower_text.png'],
+    valley: [A2, 'valley.png'], valley2: [A5, 'valley2.png'], lumberjack: [A5, 'lumberjack.png'],
+    tower2: [A5, 'tower2.png'], towerTxt: [A2, 'tower_text.png'],
     kidsBench: [A4, 'kids_bench.png'], gpStreet: [A4, 'grandpa_street.png'],
     street: [A2, 'street.png'], shackSign: [A4, 'shack_sign.png'],
-    shopKids: [A4, 'shop_kids.png'], shop: [A2, 'shop.png'],
+    shopKids: [A4, 'shop_kids.png'], shop: [A2, 'shop.png'], cashiers: [A5, 'cashier.png'],
     glade: [A2, 'glade.png'], gpShop: [A4, 'grandpa_shop.png'],
-    ninRun: [A3, 'nin_run.png'], eyesWall: [A3, 'eyes_wall.png'],
-    question: [A2, 'question.png'], hero: [A1, 'hero_composite.png'],
-    caveSkull: [A4, 'cave_skull.png'], journalHand: [A1, 'journal_hand.png'],
-    pairShop: [A3, 'pair_shop.png'], shackNin: [A3, 'shack_nin.png'],
-    campfire: [A2, 'campfire.png'], monsterCamp: [A4, 'monster_camp.png'],
-    journal: [A1, 'journal.png'], ninJournal: [A3, 'nin_journal.png'],
+    ninRun: [A3, 'nin_run.png'], forestMonster: [A5, 'forest_monster.png'],
+    eyesWall: [A3, 'eyes_wall.png'], question: [A2, 'question.png'],
+    hero: [A1, 'hero_composite.png'], caveSkull: [A4, 'cave_skull.png'],
+    journalHand: [A1, 'journal_hand.png'], pairShop: [A3, 'pair_shop.png'],
+    shackNin: [A3, 'shack_nin.png'], gpChair: [A5, 'grandpa_chair.png'],
+    forestPath: [A5, 'forest_path.png'], campfire: [A2, 'campfire.png'],
+    monsterCamp: [A4, 'monster_camp.png'], campNin: [A3, 'camp_nin.png'],
+    attic: [A5, 'attic.png'], ninJournal: [A3, 'nin_journal.png'],
     roofNight: [A3, 'roof_night.png'], photo: [A2, 'photo.png'],
-    gnomes: [A3, 'gnomes.png'], villain: [A1, 'vill_void.png'],
-    villMacro: [A3, 'vill_macro.png'], endShack: [A1, 'end_shack.png'],
-    campNin: [A3, 'camp_nin.png'], logo: [A2, 'logo_bg.png'], grain: [A1, 'grain.png'],
+    groupPhoto: [A5, 'group_photo.png'], gnomes: [A3, 'gnomes.png'],
+    villain: [A1, 'vill_void.png'], villMacro: [A3, 'vill_macro.png'],
+    endShack: [A1, 'end_shack.png'], logoPlate: [A5, 'logo_plate.png'],
+    logoBg: [A2, 'logo_bg.png'], grain: [A1, 'grain.png'],
   };
   const out = {};
   for (const k of Object.keys(map)) {
@@ -203,7 +217,7 @@ function drawFrame(ctx, t, assets) {
   }
 
   // затемнение на логотипе
-  if (cur.img === 'logo') {
+  if (cur.img === 'logoPlate' || cur.img === 'logoBg') {
     const p = clamp((t - cur.t0) / (cur.t1 - cur.t0));
     ctx.fillStyle = `rgba(6,10,10,${0.35 + 0.35 * p})`;
     ctx.fillRect(0, 0, W, H);
