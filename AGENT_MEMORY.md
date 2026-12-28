@@ -67,4 +67,9 @@
 - Голоса: диктор voice-12, Нин voice-13, Шеф voice-14, Клиент/Гоша/Тренер voice-15. ЛИМИТ 10 TTS/ход!
 - Пайплайн: tts.py → generate_speech ×N → concat.py → make_audio.py → render.py → <proj>.mp4 → Dropbox /исход.Нин/.
 
-## СТАТУС (конец хода): schedule 10/11 TTS готово; support 0/7; survey 0/8; resign 0/18; bonus 0/12; burnout 0/13; six 0/11. Движок закоммичен (4c2aaff).
+## TTS СТАТУС (voice-12 диктор, voice-13 Нин, voice-14 Шеф, voice-15 Клиент/Гоша/Тренер)
+Готово: schedule 11/11 ✅, support 6/7 (нет s10), survey 1/8 (есть только s01), resign 0/18, bonus 0/12, burnout 0/13, six 0/11.
+«Вы хамло» заблокировано модерацией → переозвучить «Вы грубиян» (support s14).
+Суб-клипы двухчастных фраз: burnout s03(nin), s03(shef), s06(nin), s06(kli); resign s13 shef+nin, s15 shef+nin, s16 shef+nin, s18 shef+nin; six s01, s02, s06, s09 nin+kli, s24 kli.
+
+## СТАТУС (конец хода 28.12): CSC поднят 1.55→2.45 (герои ~460px, крупные как в рефе KIRILLGOES). QA schedule 28 кадров ✅. Движок закоммичен (4c2aaff). Осталось 60 TTS-клипов (лимит 10/ответ).

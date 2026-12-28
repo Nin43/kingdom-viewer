@@ -9,7 +9,7 @@ import set
 from chars import draw_stick, draw_stick_sitting
 
 FLOOR = set.FLOOR
-CSC = 1.55
+CSC = 2.45
 
 def _g(part, key, default):
     gest = part.get("gest", {})
