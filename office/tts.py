@@ -1,46 +1,55 @@
-"""Split phrases.json into per-clip TTS jobs (one mp3 per role-run).
-Usage: python tts.py <project> -> prints jobs JSON to <project>/tts_jobs.json
-Each job: {proj, seq, role, text, clip_ids}. Clips are concatenated in order
-by concat.py into voice/sNN.wav."""
+"""Per-part TTS jobs incl. narrator (spk 'none' -> role 'nar' = voice-12).
+File convention: <proj>/tts/<clip>_p<part_idx>.mp3
+Usage: python tts.py <project> [--next N]  (--next prints next N missing jobs)"""
 import json, os, re, sys
 
-ROLES = {"none", "nin", "shef", "kli", "tren", "dir", "masha"}
+ATTR = re.compile(r"\s*[—–-]\s*(сказал|сказала|ответил|ответила|спросил|спросила|"
+                  r"добавил|добавила|объяснил|объяснила|шипит|подумал|согласились|"
+                  r"записал|пишет|поднял бокал)[^.,!?]*[.,!?]?")
 
-def main(proj):
+def clean(t):
+    t = ATTR.sub("", t)
+    t = re.sub(r"\s{2,}", " ", t).strip(" ,.–—")
+    return t
+
+def build_jobs(proj):
     phr = json.load(open(os.path.join(proj, "phrases.json")))["phrases"]
     jobs = []
-    seq = 0
     for ph in phr:
-        say = ph["say"]
-        # split into role-runs: parts with same spk merge; 'none' flushes
-        runs = []
-        sent_counts = [p["nsent"] for p in ph["parts"]]
+        say, parts = ph["say"], ph["parts"]
         sents = [s.strip() for s in re.split(r"(?<=[.!?…])\s+", say.strip()) if s.strip()]
-        if len(sents) != sum(sent_counts):
-            sents = [say]
-            sent_counts = [len(ph["parts"])]
+        ok = len(sents) == sum(p["nsent"] for p in parts)
         idx = 0
-        for p, n in zip(ph["parts"], sent_counts):
-            text = " ".join(sents[idx: idx + n])
-            idx += n
-            role = p.get("spk", "none")
-            if runs and runs[-1][0] == role:
-                runs[-1][1].append((ph["id"], text))
+        for pi, p in enumerate(parts):
+            if ok:
+                text = " ".join(sents[idx: idx + p["nsent"]])
+                idx += p["nsent"]
             else:
-                runs.append((role, [(ph["id"], text)]))
-        for role, items in runs:
+                text = say if pi == 0 else ""
+            role = p.get("spk", "none")
             if role == "none":
+                role = "nar"
+            text = clean(text)
+            if not text:
                 continue
-            seq += 1
-            text = " ".join(t for _id, t in items)
-            clip_ids = [ph["id"]] if len(items) == 1 and items[0][1] == say else [ph["id"]]
-            jobs.append({"proj": os.path.basename(proj), "seq": seq, "role": role,
-                         "text": text, "clip": ph["id"]})
-    out = os.path.join(proj, "tts_jobs.json")
-    json.dump(jobs, open(out, "w"), ensure_ascii=False, indent=1)
-    print(f"{len(jobs)} jobs -> {out}")
-    for j in jobs:
-        print(f'  {j["seq"]:02d} {j["role"]:5s} {j["clip"]}: {j["text"][:60]}')
+            jobs.append({"clip": ph["id"], "p": pi, "role": role, "text": text,
+                         "file": f"tts/{ph['id']}_p{pi}.mp3"})
+    return jobs
+
+def main(proj, next_n=0):
+    jobs = build_jobs(proj)
+    json.dump(jobs, open(os.path.join(proj, "tts_jobs.json"), "w"),
+              ensure_ascii=False, indent=1)
+    done = [j for j in jobs if os.path.exists(os.path.join(proj, j["file"]))]
+    todo = [j for j in jobs if not os.path.exists(os.path.join(proj, j["file"]))]
+    print(f"{os.path.basename(proj)}: {len(done)}/{len(jobs)} done")
+    if next_n:
+        for j in todo[:next_n]:
+            print(f'{j["role"]:5s} | {j["file"]} | {j["text"]}')
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    proj = sys.argv[1]
+    n = 0
+    if "--next" in sys.argv:
+        n = int(sys.argv[sys.argv.index("--next") + 1])
+    main(proj, n)
