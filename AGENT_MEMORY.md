@@ -68,7 +68,7 @@
 - Пайплайн: tts.py → generate_speech ×N → concat.py → make_audio.py → render.py → <proj>.mp4 → Dropbox /исход.Нин/.
 
 ## TTS СТАТУС (voice-12 диктор, voice-13 Нин, voice-14 Шеф, voice-15 Клиент/Гоша/Тренер)
-Готово: schedule 11/11 ✅, support 6/7 (нет s10), survey 1/8 (есть только s01), resign 0/18, bonus 0/12, burnout 0/13, six 0/11.
+Готово: schedule 11/11 ✅, support 7/7 ✅, survey 1/8 (только s01), resign 0/18, bonus 0/12, burnout 0/13, six 0/11. ЛИМИТ = 10 generate_speech на ОТВЕТ: TTS-вызовы ставить ПЕРВЫМИ в ответе, до bash.
 «Вы хамло» заблокировано модерацией → переозвучить «Вы грубиян» (support s14).
 Суб-клипы двухчастных фраз: burnout s03(nin), s03(shef), s06(nin), s06(kli); resign s13 shef+nin, s15 shef+nin, s16 shef+nin, s18 shef+nin; six s01, s02, s06, s09 nin+kli, s24 kli.
 
