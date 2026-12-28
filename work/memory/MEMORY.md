@@ -535,3 +535,9 @@ HUD оригинала воспроизведён точно: МЕСЯЦ | ДЕ�
 - СДЕЛАНО v3 (39.9 c, 1280×720@30, 15.7 МБ): 8 новых генераций в `work/gft/ai2/` (valley, tower(+`tower_text.png` с вклеенной надписью), street, shop, glade, question, campfire, photo) + переиспользованы `hero_composite`, `vill_void`, `journal`. Сцена `scripts/gft_intro_scene.js`, рендер `scripts/render_gft_intro.js`, звук — ДОРОЖКА ИЗ ВИДЕО ЮЗЕРА (`work/gft/ref/orig_audio.wav` → `mix_intro.wav`, нормализовано −14 dB).
 - СДАНО: `/исход.Нин/gft_nin_trailer_v3.mp4` rev `01663b33cdac040000000034bf09651`.
 - ВАЖНО про права: музыка в v3 — оригинальная тема Brad Breeck из присланного файла; для публикации на канале может прилететь claim. Для личного просмотра ок. Альтернатива — `mix.wav`/`mix_ai.wav` (свои инструменталы).
+
+## §34. v4 — 16 планов на новых генерациях (28.12.2026)
+- Юзер: «Создовай побольше изображения» → сгенерировано 10 новых кадров в `work/gft/ai3/`: `nin_street.png`, `nin_run.png`, `pair_shop.png` (Нин + напарница: девочка в розовом свитере с кометой, ободок, брекеты — Мейбл-аналог), `vill_macro.png` (макро-лицо телефона с ухмылкой и трещинами), `gnomes.png`, `nin_journal.png`, `camp_nin.png`, `roof_night.png` (созвездие-телефон), `shack_nin.png`, `eyes_wall.png`.
+- v4 = 39.9 c, 16 планов: valley → tower → nin_street → pair_shop → glade → nin_run → question → hero(Nin) → vill_void → vill_macro → camp_nin → journal(page) → nin_journal → photo → gnomes → logo. Звук — оригинальная тема (`mix_intro.wav`).
+- СДАНО: `/исход.Нин/gft_nin_trailer_v4.mp4` rev `01663b35a225380000000034bf09651` (16,489,540 B).
+- Не использованы, лежат про запас: `roof_night.png`, `shack_nin.png`, `eyes_wall.png`.
