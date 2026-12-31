@@ -375,7 +375,7 @@ def shot_vacancy(canvas, d, part, mouths, arms):
 def shot_money_split(canvas, d, part, mouths, arms):
     """ПРЕМИЯ 0₽ vs КОРПОРАТИВ 20 000₽ board + cast."""
     _office(d)
-    set.big_board(d, 220, 360, 680, 660, title=part.get("title", "ДЕКАБРЬ"),
+    set.big_board(d, 100, 340, 590, 660, title=part.get("title", "ДЕКАБРЬ"),
                   lines=[("ПРЕМИЯ: 0 ₽", "big"), ("КОРПОРАТИВ: 20 000 ₽", "orange")])
     cast = part.get("cast", ["nin", "shef"])
     xs = part.get("xs", [110, 640])
