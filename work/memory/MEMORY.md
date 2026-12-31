@@ -557,3 +557,10 @@ HUD оригинала воспроизведён точно: МЕСЯЦ | ДЕ�
 - v6 = 39.9 c, 41 план, максимум ~1.0–1.1 с на кадр (логотип разрезан на 2 фона: `logoPlate` 35.6–37.6 и `logoBg` 37.6–39.9, текст непрерывный). Все 5 «долгих» планов разбиты.
 - СДАНО: `/исход.Нин/gft_nin_trailer_v6.mp4` rev `01663b397a9d58d000000034bf09651` (23,363,892 B).
 - Сетка v6 (41): valley, valley2, lumberjack, tower2, towerTxt, kidsBench, gpStreet, street, shackSign, shopKids, shop, cashiers, glade, gpShop, ninRun, forestMonster, eyesWall, question, hero, caveSkull, journalHand, pairShop, shackNin, gpShop, gpChair, forestPath, campfire, monsterCamp, campNin, attic, ninJournal, roofNight, photo, groupPhoto, gnomes, villain, villMacro, endShack, forestPath, logoPlate, logoBg.
+
+## §37. Новый проект «ХАОС» (видео-референсы юзера) — 31.12.2026
+- Юзер прислал 3 вертикальных референса (720×1280, 30 fps): (1) радиальная кинетическая инфографика с цифрами, 66 с — `dropbox/4_5993593803204725742.mp4`; (2) «Will It Overflow?» — барабан с шариками, 49 с — `dropbox/4_6018194104565894316.mp4`; (3) двойной маятник/хаос с русскими подписями, 47 с (чужие вотермарки MothUP, smoothie.ru) — `dropbox/VID_20261224_144154_079.mp4`.
+- Юзер выбрал «А» → сделал повтор №3.
+- СДЕЛАНО: `scripts/chaos_scene.js` (физика двойного маятника RK4, 36 маятников, 0.001° разница, следы, живой счётчик расхождения, русские подписи, зерно, виньетка), `scripts/render_chaos.js` (`--stills` → `work/chaos/qc/`), `scripts/build_audio_chaos.py` (дрон, метроном, пульс, райзеры, удары, финальные колокольчики; RMS −14 dB).
+- СДАНО: `/Хаос/chaos_v1.mp4` rev `01663e9c965e225000000034bf09651` (9,144,363 B, 47.0 с, 720×1280@30).
+- Метод скачивания видео с Dropbox (для других чатов): `dropbox.get_file_content`, share-link целиком (с rlkey) в поле `path`.
