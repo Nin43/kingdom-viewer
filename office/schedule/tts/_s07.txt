@@ -1,0 +1,3 @@
+file '/home/user/kingdom-viewer/office/schedule/tts/s07_p0.mp3'
+file '/home/user/kingdom-viewer/office/schedule/tts/_sil.mp3'
+file '/home/user/kingdom-viewer/office/schedule/tts/s07_p1.mp3'
