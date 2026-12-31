@@ -24,7 +24,6 @@ sick/voice/
 sick/qa/
 office/voice/
 office/qa/
-office/*/tts/
 office/*/voice/
 office/*/timing.json
 office/*/mix.wav
