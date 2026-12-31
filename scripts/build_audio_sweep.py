@@ -1,7 +1,7 @@
 import numpy as np, wave, os
 SR=44100; DUR=26.4; N=int(SR*DUR); t=np.arange(N)/SR
 rng=np.random.default_rng(31)
-T_FULL=21.4; T_OVER=23.6
+T_FULL=22.0; T_OVER=23.6; T_RESET=25.1
 def add(b,s,at,g=1.0):
     i=int(at*SR)
     if i<0: s=s[-i:]; i=0
@@ -74,6 +74,9 @@ add(sfx, hp(rng.standard_normal(int(0.6*SR)),2600)*np.exp(-np.arange(int(0.6*SR)
 for i in range(26):
     add(sfx, click(0.02, 900+rng.random()*2600), T_OVER+rng.random()*0.8, 0.03+rng.random()*0.03)
 add(music, lp(tone(A1,3.5,'saw')+tone(E2,3.5,'saw'),600)*env(int(3.5*SR),0.02,3.0,1.6), T_OVER, 0.22)
+# 25.1 — сброс: короткий «вдох» и чистый тон
+add(sfx, riser(0.9), T_RESET-0.9, 0.12)
+add(music, tone(A3,1.4)*env(int(1.4*SR),0.01,1.2,1.8), T_RESET, 0.16)
 
 mix=music+sfx*0.95
 def rms(x): return np.sqrt(np.mean(x**2))
