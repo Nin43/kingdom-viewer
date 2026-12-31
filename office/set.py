@@ -433,15 +433,13 @@ def link_card(d, x0=300, y0=560, w=380, lines=("НУЖНА ПОМОЩЬ", "НА 
     card = Image.new("RGBA", (S(w + 40), S(h + 40)), (0, 0, 0, 0))
     cd = ImageDraw.Draw(card)
     cd.rectangle([S(20), S(20), S(w + 20), S(h + 20)], fill=WHITE, outline=INK, width=S(4))
-    yy = 44
+    yy = 42
     for i, ln in enumerate(lines):
         col = ORANGE if i < 2 else INK
         size = 21 if i < 2 else 15
         fnt = fit_font(cd, ln, S(w - 30), size, floor=10)
         ctext(cd, S(20 + w // 2), S(yy), ln, fnt, col)
-        yy += 36 if i < 2 else 26
-    cd.line([(S(50), S(h - 6)), (S(w - 30), S(h - 14))], fill=INK, width=S(3))  # signature squiggle
-    cd.line([(S(w - 90), S(h - 20)), (S(w - 60), S(h - 2))], fill=INK, width=S(3))
+        yy += 34 if i < 2 else 24
     card = card.rotate(-4, expand=True, resample=Image.BICUBIC)
     d._image.paste(card, (S(x0 - 20), S(y0 - 20)), card)
 
